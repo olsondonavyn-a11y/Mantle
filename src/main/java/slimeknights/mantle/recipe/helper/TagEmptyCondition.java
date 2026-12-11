@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import lombok.RequiredArgsConstructor;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraftforge.common.crafting.conditions.ICondition;
 import net.minecraftforge.common.crafting.conditions.IConditionSerializer;
@@ -14,16 +14,16 @@ import slimeknights.mantle.util.JsonHelper;
 /** Condition that checks when a fluid tag is empty. Same as {@link net.minecraftforge.common.crafting.conditions.TagEmptyCondition} but for fluids instead of items */
 @RequiredArgsConstructor
 public class TagEmptyCondition<T> implements ICondition {
-  private static final ResourceLocation NAME = Mantle.getResource("tag_empty");
+  private static final Identifier NAME = Mantle.getResource("tag_empty");
   public static final Serializer SERIALIZER = new Serializer();
   private final TagKey<T> tag;
 
-  public TagEmptyCondition(ResourceKey<? extends Registry<T>> registry, ResourceLocation name) {
+  public TagEmptyCondition(ResourceKey<? extends Registry<T>> registry, Identifier name) {
     this(TagKey.create(registry, name));
   }
 
   @Override
-  public ResourceLocation getID() {
+  public Identifier getID() {
     return NAME;
   }
 
@@ -56,7 +56,7 @@ public class TagEmptyCondition<T> implements ICondition {
     }
 
     @Override
-    public ResourceLocation getID()
+    public Identifier getID()
     {
       return NAME;
     }

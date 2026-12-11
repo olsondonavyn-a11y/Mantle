@@ -3,7 +3,7 @@ package slimeknights.mantle.registration.object;
 import io.github.fabricators_of_create.porting_lib.fluids.FluidType;
 import lombok.Getter;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -25,7 +25,7 @@ import java.util.function.Supplier;
 public class FluidObject<F extends Fluid> implements Supplier<F>, ItemLike, IdAwareObject {
   /** Fluid name, used for tag creation */
   @Getter @Nonnull
-  protected final ResourceLocation id;
+  protected final Identifier id;
 
   /** Tag in the forge namespace, crafting equivalence */
   @Getter @Nonnull
@@ -34,9 +34,9 @@ public class FluidObject<F extends Fluid> implements Supplier<F>, ItemLike, IdAw
   private final Supplier<? extends F> still;
 
   /** Main constructor */
-  public FluidObject(ResourceLocation id, String tagName, Supplier<? extends FluidType> type, Supplier<? extends F> still) {
+  public FluidObject(Identifier id, String tagName, Supplier<? extends FluidType> type, Supplier<? extends F> still) {
     this.id = id;
-    this.forgeTag = TagKey.create(Registries.FLUID, new ResourceLocation("c", tagName));
+    this.forgeTag = TagKey.create(Registries.FLUID, new Identifier("c", tagName));
     this.type = type;
     this.still = still;
   }

@@ -5,11 +5,11 @@ import io.github.fabricators_of_create.porting_lib.config.ModConfig;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import org.apache.logging.log4j.LogManager;
@@ -125,10 +125,10 @@ public class Mantle implements ModInitializer {
         // property
         LivingEntityPredicate.LOADER.register(getResource("has_enchantment"), HasEnchantmentEntityPredicate.LOADER);
         // register mob types
-        LivingEntityPredicate.LOADER.register(ResourceLocation.withDefaultNamespace("undead"), LivingEntityPredicate.tag(EntityTypeTags.UNDEAD).getLoader());
-        LivingEntityPredicate.LOADER.register(ResourceLocation.withDefaultNamespace("arthropod"), LivingEntityPredicate.tag(EntityTypeTags.ARTHROPOD).getLoader());
-        LivingEntityPredicate.LOADER.register(ResourceLocation.withDefaultNamespace("illager"), LivingEntityPredicate.tag(EntityTypeTags.ILLAGER).getLoader());
-        LivingEntityPredicate.LOADER.register(ResourceLocation.withDefaultNamespace("water"), LivingEntityPredicate.tag(EntityTypeTags.AQUATIC).getLoader());
+        LivingEntityPredicate.LOADER.register(Identifier.withDefaultNamespace("undead"), LivingEntityPredicate.tag(EntityTypeTags.UNDEAD).getLoader());
+        LivingEntityPredicate.LOADER.register(Identifier.withDefaultNamespace("arthropod"), LivingEntityPredicate.tag(EntityTypeTags.ARTHROPOD).getLoader());
+        LivingEntityPredicate.LOADER.register(Identifier.withDefaultNamespace("illager"), LivingEntityPredicate.tag(EntityTypeTags.ILLAGER).getLoader());
+        LivingEntityPredicate.LOADER.register(Identifier.withDefaultNamespace("water"), LivingEntityPredicate.tag(EntityTypeTags.AQUATIC).getLoader());
 
         // damage predicates
         // vanilla properties
@@ -160,8 +160,8 @@ public class Mantle implements ModInitializer {
    * @param name  Name
    * @return  Resource location instance
    */
-  public static ResourceLocation getResource(String name) {
-    return ResourceLocation.fromNamespaceAndPath(modId, name);
+  public static Identifier getResource(String name) {
+    return Identifier.fromNamespaceAndPath(modId, name);
   }
 
   /**

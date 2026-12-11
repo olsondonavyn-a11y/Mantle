@@ -6,7 +6,7 @@ import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
@@ -31,7 +31,7 @@ public interface IRecipeHelper extends LocationExtender {
   /** Use {@link #location(String)}, this method just exists to simplify implementation. */
   @ApiStatus.Internal
   @Override
-  default ResourceLocation location(String namespace, String path) {
+  default Identifier location(String namespace, String path) {
     return location(path);
   }
 
@@ -40,8 +40,8 @@ public interface IRecipeHelper extends LocationExtender {
    * @param name  Location path
    * @return  Location for the mod
    */
-  default ResourceLocation location(String name) {
-    return ResourceLocation.fromNamespaceAndPath(getModId(), name);
+  default Identifier location(String name) {
+    return Identifier.fromNamespaceAndPath(getModId(), name);
   }
 
   /**
@@ -59,7 +59,7 @@ public interface IRecipeHelper extends LocationExtender {
    * @return  ID for the item put in your namespace
    */
   @SuppressWarnings("deprecation")  // won't be for long
-  default ResourceLocation id(ItemLike item) {
+  default Identifier id(ItemLike item) {
     return location(BuiltInRegistries.ITEM.getKey(item.asItem()).getPath());
   }
 
@@ -69,7 +69,7 @@ public interface IRecipeHelper extends LocationExtender {
    * @param value     Registry value
    * @return  ID for the item put in your namespace
    */
-  default <T> ResourceLocation id(Registry<T> registry, T value) {
+  default <T> Identifier id(Registry<T> registry, T value) {
     return location(Objects.requireNonNull(registry.getKey(value)).getPath());
   }
 
@@ -83,7 +83,7 @@ public interface IRecipeHelper extends LocationExtender {
    * @param suffix    Path suffix
    * @return  Location with the given prefix and suffix
    */
-  default ResourceLocation wrap(DeferredHolder<?, ?> location, String prefix, String suffix) {
+  default Identifier wrap(DeferredHolder<?, ?> location, String prefix, String suffix) {
     return wrap(location.getId(), prefix, suffix);
   }
 
@@ -93,7 +93,7 @@ public interface IRecipeHelper extends LocationExtender {
    * @param prefix    Path prefix
    * @return  Location with the given prefix
    */
-  default ResourceLocation prefix(DeferredHolder<?, ?> location, String prefix) {
+  default Identifier prefix(DeferredHolder<?, ?> location, String prefix) {
     return prefix(location.getId(), prefix);
   }
 
@@ -103,7 +103,7 @@ public interface IRecipeHelper extends LocationExtender {
    * @param suffix    Path suffix
    * @return  Location with the given suffix
    */
-  default ResourceLocation suffix(DeferredHolder<?, ?> location, String suffix) {
+  default Identifier suffix(DeferredHolder<?, ?> location, String suffix) {
     return suffix(location.getId(), suffix);
   }
 
@@ -117,7 +117,7 @@ public interface IRecipeHelper extends LocationExtender {
    * @param suffix    Path suffix
    * @return  Location with the given prefix and suffix
    */
-  default ResourceLocation wrap(IdAwareObject location, String prefix, String suffix) {
+  default Identifier wrap(IdAwareObject location, String prefix, String suffix) {
     return wrap(location.getId(), prefix, suffix);
   }
 
@@ -127,7 +127,7 @@ public interface IRecipeHelper extends LocationExtender {
    * @param prefix    Path prefix
    * @return  Location with the given prefix
    */
-  default ResourceLocation prefix(IdAwareObject location, String prefix) {
+  default Identifier prefix(IdAwareObject location, String prefix) {
     return prefix(location.getId(), prefix);
   }
 
@@ -137,7 +137,7 @@ public interface IRecipeHelper extends LocationExtender {
    * @param suffix    Path suffix
    * @return  Location with the given suffix
    */
-  default ResourceLocation suffix(IdAwareObject location, String suffix) {
+  default Identifier suffix(IdAwareObject location, String suffix) {
     return suffix(location.getId(), suffix);
   }
 
@@ -151,7 +151,7 @@ public interface IRecipeHelper extends LocationExtender {
    * @return  Tag instance
    */
   default TagKey<Item> getItemTag(String modId, String name) {
-    return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(modId, name));
+    return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(modId, name));
   }
 
   /**
@@ -161,7 +161,7 @@ public interface IRecipeHelper extends LocationExtender {
    * @return  Tag instance
    */
   default TagKey<Fluid> getFluidTag(String modId, String name) {
-    return TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath(modId, name));
+    return TagKey.create(Registries.FLUID, Identifier.fromNamespaceAndPath(modId, name));
   }
 
   /**

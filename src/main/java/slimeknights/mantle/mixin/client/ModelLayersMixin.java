@@ -2,7 +2,7 @@ package slimeknights.mantle.mixin.client;
 
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -16,8 +16,8 @@ public class ModelLayersMixin {
   private static void fixSignLocation(WoodType oldWoodType, CallbackInfoReturnable<ModelLayerLocation> cir) {
     RegistrationHelper.forEachWoodType(woodType -> {
       if(woodType == oldWoodType) {
-        ResourceLocation location = new ResourceLocation(woodType.name());
-        cir.setReturnValue(new ModelLayerLocation(new ResourceLocation(location.getNamespace(), "sign/" + location.getPath()), "main"));
+        Identifier location = new Identifier(woodType.name());
+        cir.setReturnValue(new ModelLayerLocation(new Identifier(location.getNamespace(), "sign/" + location.getPath()), "main"));
       }
     });
   }

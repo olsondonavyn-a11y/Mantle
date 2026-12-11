@@ -6,7 +6,7 @@ import com.google.gson.JsonObject;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
 import javax.annotation.Nullable;
@@ -24,9 +24,9 @@ public class ConsumerWrapperBuilder {
   @Nullable
   private final RecipeSerializer<?> override;
   @Nullable
-  private final ResourceLocation overrideName;
+  private final Identifier overrideName;
 
-  private ConsumerWrapperBuilder(@Nullable RecipeSerializer<?> override, @Nullable ResourceLocation overrideName) {
+  private ConsumerWrapperBuilder(@Nullable RecipeSerializer<?> override, @Nullable Identifier overrideName) {
     this.override = override;
     this.overrideName = overrideName;
   }
@@ -53,7 +53,7 @@ public class ConsumerWrapperBuilder {
    * @param override Serializer override
    * @return Default serializer builder
    */
-  public static ConsumerWrapperBuilder wrap(ResourceLocation override) {
+  public static ConsumerWrapperBuilder wrap(Identifier override) {
     return new ConsumerWrapperBuilder(null, override);
   }
 
@@ -82,9 +82,9 @@ public class ConsumerWrapperBuilder {
     @Nullable
     private final RecipeSerializer<?> override;
     @Nullable
-    private final ResourceLocation overrideName;
+    private final Identifier overrideName;
 
-    private Wrapped(FinishedRecipe original, List<ResourceCondition> conditions, @Nullable RecipeSerializer<?> override, @Nullable ResourceLocation overrideName) {
+    private Wrapped(FinishedRecipe original, List<ResourceCondition> conditions, @Nullable RecipeSerializer<?> override, @Nullable Identifier overrideName) {
       // if wrapping another wrapper result, merge the two together
       if (original instanceof Wrapped) {
         Wrapped toMerge = (Wrapped) original;
@@ -133,7 +133,7 @@ public class ConsumerWrapperBuilder {
     }
 
     @Override
-    public ResourceLocation getId() {
+    public Identifier getId() {
       return original.getId();
     }
 
@@ -153,7 +153,7 @@ public class ConsumerWrapperBuilder {
 
     @Nullable
     @Override
-    public ResourceLocation getAdvancementId() {
+    public Identifier getAdvancementId() {
       return original.getAdvancementId();
     }
   }

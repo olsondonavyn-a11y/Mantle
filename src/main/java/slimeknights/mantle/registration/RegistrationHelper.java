@@ -39,7 +39,7 @@ public class RegistrationHelper {
 //  public static <T> void handleMissingMappings(MissingMappingsEvent event, String modID, ResourceKey<? extends Registry<T>> registry, Function<String, T> handler) {
 //    // event is kinda nice, automatically filters mappings to the registry type via the key
 //    for (Mapping<T> mapping : event.getAllMappings(registry)) {
-//      ResourceLocation id = mapping.getKey();
+//      Identifier id = mapping.getKey();
 //      if (modID.equals(id.getNamespace())) {
 //        @Nullable T value = handler.apply(id.getPath());
 //        if (value != null) {

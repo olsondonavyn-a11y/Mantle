@@ -8,7 +8,7 @@ import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -80,7 +80,7 @@ public class MantleLoot {
    * @param id            Loot condition id
    * @param deserializer  Loot condition deserializer
    */
-  private static void registerCondition(ResourceLocation id, JsonDeserializer<? extends ILootModifierCondition> deserializer) {
+  private static void registerCondition(Identifier id, JsonDeserializer<? extends ILootModifierCondition> deserializer) {
     ILootModifierCondition.MODIFIER_CONDITIONS.registerDeserializer(id, deserializer);
   }
 }

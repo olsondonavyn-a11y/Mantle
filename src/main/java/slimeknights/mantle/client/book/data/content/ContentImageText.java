@@ -1,7 +1,7 @@
 package slimeknights.mantle.client.book.data.content;
 
 import lombok.Getter;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import slimeknights.mantle.Mantle;
 import slimeknights.mantle.client.book.data.BookData;
 import slimeknights.mantle.client.book.data.element.ImageData;
@@ -14,7 +14,7 @@ import slimeknights.mantle.client.screen.book.element.TextElement;
 import java.util.ArrayList;
 
 public class ContentImageText extends PageContent {
-  public static final ResourceLocation ID = Mantle.getResource("image_text");
+  public static final Identifier ID = Mantle.getResource("image_text");
 
   @Getter
   public String title = null;

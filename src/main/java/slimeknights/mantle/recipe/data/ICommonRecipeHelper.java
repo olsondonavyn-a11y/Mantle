@@ -10,7 +10,7 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -41,7 +41,7 @@ public interface ICommonRecipeHelper extends IRecipeHelper {
    */
   default void packingRecipe(RecipeOutput output, String largeName, ItemLike large, String smallName, ItemLike small, String folder) {
     // ingot to block
-    ResourceLocation largeId = id(large);
+    Identifier largeId = id(large);
     ShapedRecipeBuilder.shaped(RecipeCategory.MISC, large)
                        .define('#', small)
                        .pattern("###")
@@ -51,7 +51,7 @@ public interface ICommonRecipeHelper extends IRecipeHelper {
                        .group(largeId.toString())
                        .save(output, wrap(largeId, folder, String.format("_from_%ss", smallName)));
     // block to ingot
-    ResourceLocation smallId = id(small);
+    Identifier smallId = id(small);
     ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, small, 9)
                           .requires(large)
                           .unlockedBy("has_item", RecipeProvider.has(large))
@@ -72,7 +72,7 @@ public interface ICommonRecipeHelper extends IRecipeHelper {
   default void packingRecipe(RecipeOutput output, String largeName, ItemLike largeItem, String smallName, ItemLike smallItem, TagKey<Item> smallTag, String folder) {
     // ingot to block
     // note our item is in the center, any mod allowed around the edges
-    ResourceLocation largeId = id(largeItem);
+    Identifier largeId = id(largeItem);
     ShapedRecipeBuilder.shaped(RecipeCategory.MISC, largeItem)
                        .define('#', smallTag)
                        .define('*', smallItem)
@@ -83,7 +83,7 @@ public interface ICommonRecipeHelper extends IRecipeHelper {
                        .group(largeId.toString())
                        .save(output, wrap(largeId, folder, String.format("_from_%ss", smallName)));
     // block to ingot
-    ResourceLocation smallId = id(smallItem);
+    Identifier smallId = id(smallItem);
     ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, smallItem, 9)
                           .requires(largeItem)
                           .unlockedBy("has_item", RecipeProvider.has(largeItem))
@@ -113,7 +113,7 @@ public interface ICommonRecipeHelper extends IRecipeHelper {
    */
   default void slabStairsCrafting(RecipeOutput output, BuildingBlockObject building, String folder, boolean addStonecutter) {
     Item item = building.asItem();
-    ResourceLocation itemId = id(item);
+    Identifier itemId = id(item);
     Criterion<TriggerInstance> hasBlock = RecipeProvider.has(item);
     // slab
     ItemLike slab = building.getSlab();
@@ -155,7 +155,7 @@ public interface ICommonRecipeHelper extends IRecipeHelper {
     slabStairsCrafting(output, saveing, folder, addStonecutter);
     // wall
     Item item = saveing.asItem();
-    ResourceLocation itemId = id(item);
+    Identifier itemId = id(item);
     Criterion<TriggerInstance> hasBlock = RecipeProvider.has(item);
     ItemLike wall = saveing.getWall();
     ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, wall, 6)

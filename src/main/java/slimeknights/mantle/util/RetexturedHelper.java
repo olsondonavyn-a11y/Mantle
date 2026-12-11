@@ -6,7 +6,7 @@ import lombok.NoArgsConstructor;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -36,7 +36,7 @@ public final class RetexturedHelper {
    */
   public static Block getBlock(String name) {
     if (!name.isEmpty()) {
-      return BuiltInRegistries.BLOCK.get(ResourceLocation.parse(name));
+      return BuiltInRegistries.BLOCK.get(Identifier.parse(name));
     }
     return Blocks.AIR;
   }

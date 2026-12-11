@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import lombok.Getter;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -97,7 +97,7 @@ public class ShapedRetexturedRecipe extends ShapedRecipe {
 
   public static class Serializer implements LoggingRecipeSerializer<ShapedRetexturedRecipe> {
     @Override
-    public ShapedRetexturedRecipe fromJson(ResourceLocation recipeId, JsonObject json) {
+    public ShapedRetexturedRecipe fromJson(Identifier recipeId, JsonObject json) {
       ShapedRecipe recipe = SHAPED_RECIPE.fromJson(recipeId, json);
       Ingredient texture = Ingredient.fromJson(JsonHelper.getElement(json, "texture"));
       boolean matchAll = false;
@@ -109,7 +109,7 @@ public class ShapedRetexturedRecipe extends ShapedRecipe {
 
     @Nullable
     @Override
-    public ShapedRetexturedRecipe fromNetworkSafe(ResourceLocation recipeId, FriendlyByteBuf buffer) {
+    public ShapedRetexturedRecipe fromNetworkSafe(Identifier recipeId, FriendlyByteBuf buffer) {
       ShapedRecipe recipe = SHAPED_RECIPE.fromNetwork(recipeId, buffer);
       return recipe == null ? null : new ShapedRetexturedRecipe(recipe, Ingredient.fromNetwork(buffer), buffer.readBoolean());
     }

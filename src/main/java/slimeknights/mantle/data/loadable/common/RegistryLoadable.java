@@ -5,14 +5,14 @@ import io.netty.handler.codec.DecoderException;
 import net.minecraft.core.Registry;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import slimeknights.mantle.data.loadable.primitive.ResourceLocationLoadable;
 import slimeknights.mantle.util.RegistryHelper;
 
 import java.util.Objects;
 
 /** Loadable for a registry entry */
-public record RegistryLoadable<T>(Registry<T> registry, ResourceLocation registryId) implements ResourceLocationLoadable<T> {
+public record RegistryLoadable<T>(Registry<T> registry, Identifier registryId) implements ResourceLocationLoadable<T> {
   public RegistryLoadable(ResourceKey<? extends Registry<T>> registryId) {
     this(Objects.requireNonNull(RegistryHelper.getRegistry(registryId), "Unknown registry " + registryId.location()), registryId.location());
   }
@@ -23,7 +23,7 @@ public record RegistryLoadable<T>(Registry<T> registry, ResourceLocation registr
   }
 
   @Override
-  public T fromKey(ResourceLocation name, String key) {
+  public T fromKey(Identifier name, String key) {
     if (registry.containsKey(name)) {
       T value = registry.get(name);
       if (value != null) {
@@ -34,8 +34,8 @@ public record RegistryLoadable<T>(Registry<T> registry, ResourceLocation registr
   }
 
   @Override
-  public ResourceLocation getKey(T object) {
-    ResourceLocation location = registry.getKey(object);
+  public Identifier getKey(T object) {
+    Identifier location = registry.getKey(object);
     if (location == null) {
       throw new RuntimeException("Registry " + registryId + " does not contain object " + object);
     }

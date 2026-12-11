@@ -1,9 +1,9 @@
 package slimeknights.mantle.util;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /** Simple helper methods to extend a resource location, either by prefixing or suffixing values */
-public interface IdExtender<T extends ResourceLocation> {
+public interface IdExtender<T extends Identifier> {
   /** Extender for standard resource locations */
   LocationExtender INSTANCE = new LocationExtender() {};
 
@@ -17,7 +17,7 @@ public interface IdExtender<T extends ResourceLocation> {
    * @param suffix    Path suffix
    * @return  Location with the given prefix and suffix
    */
-  default T wrap(ResourceLocation location, String prefix, String suffix) {
+  default T wrap(Identifier location, String prefix, String suffix) {
     return location(location.getNamespace(), prefix + location.getPath() + suffix);
   }
 
@@ -27,7 +27,7 @@ public interface IdExtender<T extends ResourceLocation> {
    * @param prefix    Path prefix
    * @return  Location with the given prefix
    */
-  default T prefix(ResourceLocation location, String prefix) {
+  default T prefix(Identifier location, String prefix) {
     return location(location.getNamespace(), prefix + location.getPath());
   }
 
@@ -37,15 +37,15 @@ public interface IdExtender<T extends ResourceLocation> {
    * @param suffix    Path suffix
    * @return  Location with the given suffix
    */
-  default T suffix(ResourceLocation location, String suffix) {
+  default T suffix(Identifier location, String suffix) {
     return location(location.getNamespace(), location.getPath() + suffix);
   }
 
   /** Extender for specifically resource locations, used in recipe helpers */
-  interface LocationExtender extends IdExtender<ResourceLocation> {
+  interface LocationExtender extends IdExtender<Identifier> {
     @Override
-    default ResourceLocation location(String namespace, String path) {
-      return new ResourceLocation(namespace, path);
+    default Identifier location(String namespace, String path) {
+      return new Identifier(namespace, path);
     }
   }
 }

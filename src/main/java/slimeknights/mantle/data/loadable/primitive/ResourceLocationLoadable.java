@@ -1,7 +1,7 @@
 package slimeknights.mantle.data.loadable.primitive;
 
 import com.google.gson.JsonElement;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import slimeknights.mantle.data.loadable.Loadables;
 
 /**
@@ -17,7 +17,7 @@ public interface ResourceLocationLoadable<T> extends StringLoadable<T> {
    * @return  Converted value.'
    * @throws com.google.gson.JsonSyntaxException  If no value exists for that key
    */
-  T fromKey(ResourceLocation name, String key);
+  T fromKey(Identifier name, String key);
 
   @Override
   default T parseString(String value, String key) {
@@ -35,7 +35,7 @@ public interface ResourceLocationLoadable<T> extends StringLoadable<T> {
    * @return  String representation of the object.
    * @throws RuntimeException  if unable to serialize this to a string
    */
-  ResourceLocation getKey(T object);
+  Identifier getKey(T object);
 
   @Override
   default String getString(T object) {

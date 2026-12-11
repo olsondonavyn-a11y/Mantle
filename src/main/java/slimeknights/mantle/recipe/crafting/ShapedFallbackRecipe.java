@@ -15,7 +15,7 @@ import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.core.NonNullList;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import slimeknights.mantle.recipe.MantleRecipeSerializers;
 import slimeknights.mantle.util.JsonHelper;
@@ -28,7 +28,7 @@ import java.util.stream.Collectors;
 public class ShapedFallbackRecipe extends ShapedRecipe {
 
   /** Recipes to skip if they match */
-  private final List<ResourceLocation> alternatives;
+  private final List<Identifier> alternatives;
   private List<CraftingRecipe> alternativeCache;
 
   /**
@@ -42,7 +42,7 @@ public class ShapedFallbackRecipe extends ShapedRecipe {
    * @param output         Recipe output
    * @param alternatives   List of recipe names to fail this match if they match
    */
-  public ShapedFallbackRecipe(ResourceLocation id, String group, CraftingBookCategory category, int width, int height, NonNullList<Ingredient> ingredients, ItemStack output, List<ResourceLocation> alternatives) {
+  public ShapedFallbackRecipe(Identifier id, String group, CraftingBookCategory category, int width, int height, NonNullList<Ingredient> ingredients, ItemStack output, List<Identifier> alternatives) {
     super(id, group, category, width, height, ingredients, output);
     this.alternatives = alternatives;
   }
@@ -52,7 +52,7 @@ public class ShapedFallbackRecipe extends ShapedRecipe {
    * @param base          Shaped recipe to copy data from
    * @param alternatives  List of recipe names to fail this match if they match
    */
-  public ShapedFallbackRecipe(ShapedRecipe base, List<ResourceLocation> alternatives) {
+  public ShapedFallbackRecipe(ShapedRecipe base, List<Identifier> alternatives) {
     this(base.getId(), base.getGroup(), base.category(), base.getWidth(), base.getHeight(), base.getIngredients(), base.getResultItem(RegistryAccess.EMPTY), alternatives);
   }
 
@@ -89,18 +89,18 @@ public class ShapedFallbackRecipe extends ShapedRecipe {
 
   public static class Serializer extends ShapedRecipe.Serializer {
     @Override
-    public ShapedFallbackRecipe fromJson(ResourceLocation id, JsonObject json) {
+    public ShapedFallbackRecipe fromJson(Identifier id, JsonObject json) {
       ShapedRecipe base = super.fromJson(id, json);
-      List<ResourceLocation> alternatives = JsonHelper.parseList(json, "alternatives", (element, name) -> new ResourceLocation(GsonHelper.convertToString(element, name)));
+      List<Identifier> alternatives = JsonHelper.parseList(json, "alternatives", (element, name) -> new Identifier(GsonHelper.convertToString(element, name)));
       return new ShapedFallbackRecipe(base, alternatives);
     }
 
     @Override
-    public ShapedFallbackRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buffer) {
+    public ShapedFallbackRecipe fromNetwork(Identifier id, FriendlyByteBuf buffer) {
       ShapedRecipe base = super.fromNetwork(id, buffer);
       assert base != null;
       int size = buffer.readVarInt();
-      ImmutableList.Builder<ResourceLocation> builder = ImmutableList.builder();
+      ImmutableList.Builder<Identifier> builder = ImmutableList.builder();
       for (int i = 0; i < size; i++) {
         builder.add(buffer.readResourceLocation());
       }
@@ -113,9 +113,9 @@ public class ShapedFallbackRecipe extends ShapedRecipe {
       super.toNetwork(buffer, recipe);
       // write extra data
       assert recipe instanceof ShapedFallbackRecipe;
-      List<ResourceLocation> alternatives = ((ShapedFallbackRecipe) recipe).alternatives;
+      List<Identifier> alternatives = ((ShapedFallbackRecipe) recipe).alternatives;
       buffer.writeVarInt(alternatives.size());
-      for (ResourceLocation alternative : alternatives) {
+      for (Identifier alternative : alternatives) {
         buffer.writeResourceLocation(alternative);
       }
     }

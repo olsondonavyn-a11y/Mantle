@@ -12,7 +12,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 
 import java.util.Collection;
@@ -43,7 +43,7 @@ public class ViewTagCommand {
    * @throws CommandSyntaxException  If invalid values are passed
    */
   private static <T> int runGeneric(CommandContext<CommandSourceStack> context, Registry<T> registry) throws CommandSyntaxException {
-    ResourceLocation name = context.getArgument("name", ResourceLocation.class);
+    Identifier name = context.getArgument("name", Identifier.class);
     HolderSet.Named<T> holder = registry.getTag(TagKey.create(registry.key(), name)).orElse(null);
     if (holder != null) {
       // start building output message

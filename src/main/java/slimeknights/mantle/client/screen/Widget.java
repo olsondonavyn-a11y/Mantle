@@ -1,7 +1,7 @@
 package slimeknights.mantle.client.screen;
 
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public abstract class Widget {
 
@@ -10,7 +10,7 @@ public abstract class Widget {
   public int height;
   public int width;
 
-  public abstract void draw(GuiGraphics guiGraphics, ResourceLocation texture);
+  public abstract void draw(GuiGraphics guiGraphics, Identifier texture);
 
   /**
    * Where the part will be drawn. Upper left corner.

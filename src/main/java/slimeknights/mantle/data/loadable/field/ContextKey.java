@@ -2,7 +2,7 @@ package slimeknights.mantle.data.loadable.field;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import slimeknights.mantle.data.loadable.ErrorFactory;
 import slimeknights.mantle.util.typed.TypedMap;
 import slimeknights.mantle.util.typed.TypedMap.Key;
@@ -17,7 +17,7 @@ import java.util.function.BiFunction;
 @RequiredArgsConstructor
 public class ContextKey<T> implements Key<T> {
   /** Context field representing the object's ID */
-  public static final ContextKey<ResourceLocation> ID = new ContextKey<>("id");
+  public static final ContextKey<Identifier> ID = new ContextKey<>("id");
 
   /** Name of the field, used primarily for debug */
   @Getter

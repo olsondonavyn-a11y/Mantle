@@ -5,7 +5,7 @@ import com.google.gson.JsonObject;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
@@ -16,11 +16,11 @@ import java.util.stream.Stream;
  * Ingredient for a NBT sensitive item from another mod, should never be used outside datagen
  */
 public class NBTNameIngredient extends Ingredient {
-  private final ResourceLocation name;
+  private final Identifier name;
   @Nullable
   private final CompoundTag nbt;
 
-  protected NBTNameIngredient(ResourceLocation name, @Nullable CompoundTag nbt) {
+  protected NBTNameIngredient(Identifier name, @Nullable CompoundTag nbt) {
     super(Stream.empty());
     this.name = name;
     this.nbt = nbt;
@@ -32,7 +32,7 @@ public class NBTNameIngredient extends Ingredient {
    * @param nbt   NBT
    * @return  Ingredient
    */
-  public static NBTNameIngredient from(ResourceLocation name, CompoundTag nbt) {
+  public static NBTNameIngredient from(Identifier name, CompoundTag nbt) {
     return new NBTNameIngredient(name, nbt);
   }
 
@@ -41,7 +41,7 @@ public class NBTNameIngredient extends Ingredient {
    * @param name  Item name
    * @return  Ingredient
    */
-  public static NBTNameIngredient from(ResourceLocation name) {
+  public static NBTNameIngredient from(Identifier name) {
     return new NBTNameIngredient(name, null);
   }
 

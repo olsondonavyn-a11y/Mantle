@@ -16,7 +16,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ReloadableResourceManager;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -54,7 +54,7 @@ public class FaucetFluidLoader extends SimpleJsonResourceReloadListener implemen
   private static final FaucetFluidLoader INSTANCE = new FaucetFluidLoader();
 
   /** Name of the default fluid model, shared between Ceramics and Tinkers Construct */
-  private static final ResourceLocation DEFAULT_NAME = Mantle.getResource("_default");
+  private static final Identifier DEFAULT_NAME = Mantle.getResource("_default");
 
   /** Map of fluids */
   private final Map<BlockState,FaucetFluid> fluidMap = new HashMap<>();
@@ -81,7 +81,7 @@ public class FaucetFluidLoader extends SimpleJsonResourceReloadListener implemen
   }
 
   @Override
-  protected void apply(Map<ResourceLocation,JsonElement> map, ResourceManager resourceManager, ProfilerFiller profiler) {
+  protected void apply(Map<Identifier,JsonElement> map, ResourceManager resourceManager, ProfilerFiller profiler) {
     // parse default first
     JsonElement def = map.get(DEFAULT_NAME);
     if (def == null || !def.isJsonObject()) {
@@ -96,9 +96,9 @@ public class FaucetFluidLoader extends SimpleJsonResourceReloadListener implemen
     }
 
     // parse remaining models
-    for (Entry<ResourceLocation,JsonElement> entry : map.entrySet()) {
+    for (Entry<Identifier,JsonElement> entry : map.entrySet()) {
       // skip default, already parsed
-      ResourceLocation location = entry.getKey();
+      Identifier location = entry.getKey();
       if(location.equals(DEFAULT_NAME)) {
         continue;
       }
@@ -169,7 +169,7 @@ public class FaucetFluidLoader extends SimpleJsonResourceReloadListener implemen
   }
 
   @Override
-  public ResourceLocation getFabricId() {
+  public Identifier getFabricId() {
     return Mantle.getResource("faucet_fluid_loader");
   }
 

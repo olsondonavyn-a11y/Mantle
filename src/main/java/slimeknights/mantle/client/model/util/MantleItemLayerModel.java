@@ -29,7 +29,7 @@ import net.minecraft.client.resources.model.ModelState;
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.GsonHelper;
 import slimeknights.mantle.data.loadable.common.ColorLoadable;
 import slimeknights.mantle.util.ItemLayerPixels;
@@ -71,7 +71,7 @@ public class MantleItemLayerModel implements IUnbakedGeometry<MantleItemLayerMod
   }
 
   @Override
-  public Collection<Material> getMaterials(IGeometryBakingContext owner, Function<ResourceLocation,UnbakedModel> modelGetter, Set<Pair<String,String>> missingTextureErrors) {
+  public Collection<Material> getMaterials(IGeometryBakingContext owner, Function<Identifier,UnbakedModel> modelGetter, Set<Pair<String,String>> missingTextureErrors) {
     ImmutableList.Builder<Material> builder = ImmutableList.builder();
     for (int i = 0; owner.hasMaterial("layer" + i); i++) {
       builder.add(owner.getMaterial("layer" + i));
@@ -82,7 +82,7 @@ public class MantleItemLayerModel implements IUnbakedGeometry<MantleItemLayerMod
 
   /** Gets the default render type for an item layer */
   public static RenderTypeGroup getDefaultRenderType(IGeometryBakingContext context) {
-    ResourceLocation renderTypeHint = context.getRenderTypeHint();
+    Identifier renderTypeHint = context.getRenderTypeHint();
     if (renderTypeHint != null) {
       return context.getRenderType(renderTypeHint);
     } else {
@@ -492,7 +492,7 @@ public class MantleItemLayerModel implements IUnbakedGeometry<MantleItemLayerMod
   /**
    * Class holding details about a single layer in the model
    */
-  private record LayerData(int color, int luminosity, boolean noTint, @Nullable ResourceLocation renderType) {
+  private record LayerData(int color, int luminosity, boolean noTint, @Nullable Identifier renderType) {
     private static final LayerData DEFAULT = new LayerData(-1, 0, false, null);
 
     /** Gets the render type for this layer from the context, falling back to the passed type if not requested */
@@ -512,7 +512,7 @@ public class MantleItemLayerModel implements IUnbakedGeometry<MantleItemLayerMod
       int luminosity = GsonHelper.getAsInt(json, "luminosity");
       boolean noTint = GsonHelper.getAsBoolean(json, "no_tint", false);
       //noinspection ConstantConditions  Null is fine as its just a default
-      ResourceLocation renderType = JsonHelper.getResourceLocation(json, "render_type", null);
+      Identifier renderType = JsonHelper.getResourceLocation(json, "render_type", null);
       return new LayerData(color, luminosity, noTint, renderType);
     }
   }

@@ -6,7 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.entity.ItemRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
@@ -14,13 +14,13 @@ import java.util.List;
 @SuppressWarnings("unused")
 public class TabsWidget extends Widget {
 
-  private static final ResourceLocation creativeInventoryTabs = new ResourceLocation("textures/gui/container/creative_inventory/tabs.png");
+  private static final Identifier creativeInventoryTabs = new Identifier("textures/gui/container/creative_inventory/tabs.png");
 
   private final ElementScreen[] tabActive = new ElementScreen[3];
   private final ElementScreen[] tab = new ElementScreen[3];
 
   // change this if you need different tabs
-  public ResourceLocation tabsResource = creativeInventoryTabs;
+  public Identifier tabsResource = creativeInventoryTabs;
   // changes the y-offset of the tab row
   public int yOffset = 4;
   // space between 2 tabs
@@ -116,7 +116,7 @@ public class TabsWidget extends Widget {
   }
 
   @Override
-  public void draw(GuiGraphics guiGraphics, ResourceLocation texture) {
+  public void draw(GuiGraphics guiGraphics, Identifier texture) {
     int y = this.yPos + this.yOffset;
     for (int i = 0; i < this.icons.size(); i++) {
       int x = this.xPos + i * this.tab[0].w;

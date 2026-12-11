@@ -7,7 +7,7 @@ import io.github.fabricators_of_create.porting_lib.fluids.PortingLibFluids;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.GsonHelper;
@@ -32,7 +32,7 @@ public class FluidTextureManager implements Consumer<TextureStitchEvent.Pre> {
   /** Map of fluid type to texture */
   private Map<FluidType,FluidTexture> textures = Collections.emptyMap();
   /** Fallback texture instance */
-  private static final FluidTexture FALLBACK = new FluidTexture(new ResourceLocation("block/water_still"), new ResourceLocation("block/water_flow"), null, null, -1);
+  private static final FluidTexture FALLBACK = new FluidTexture(new Identifier("block/water_still"), new Identifier("block/water_flow"), null, null, -1);
 
   /**
    * Initializes this manager, registering it with the resource manager
@@ -50,10 +50,10 @@ public class FluidTextureManager implements Consumer<TextureStitchEvent.Pre> {
 
       ResourceManager manager = Minecraft.getInstance().getResourceManager();
       Registry<FluidType> fluidTypeRegistry = PortingLibFluids.FLUID_TYPES;
-      for (Map.Entry<ResourceLocation,Resource> entry : manager.listResources(FOLDER, location -> location.getPath().endsWith(".json")).entrySet()) {
-        ResourceLocation fullPath = entry.getKey();
+      for (Map.Entry<Identifier,Resource> entry : manager.listResources(FOLDER, location -> location.getPath().endsWith(".json")).entrySet()) {
+        Identifier fullPath = entry.getKey();
         String path = fullPath.getPath();
-        ResourceLocation id = JsonHelper.localize(fullPath, FOLDER, ".json");
+        Identifier id = JsonHelper.localize(fullPath, FOLDER, ".json");
         try (Reader reader = entry.getValue().openAsReader()) {
           // first step is to find the matching fluid type, if there is none ignore the file
           FluidType type = fluidTypeRegistry.get(id);
@@ -79,7 +79,7 @@ public class FluidTextureManager implements Consumer<TextureStitchEvent.Pre> {
       for (FluidTexture texture : map.values()) {
         event.addSprite(texture.still());
         event.addSprite(texture.flowing());
-        ResourceLocation overlay = texture.overlay();
+        Identifier overlay = texture.overlay();
         if (overlay != null) {
           event.addSprite(overlay);
         }
@@ -95,24 +95,24 @@ public class FluidTextureManager implements Consumer<TextureStitchEvent.Pre> {
   }
 
   /** Gets the still texture for the given fluid */
-  public static ResourceLocation getStillTexture(FluidType fluid) {
+  public static Identifier getStillTexture(FluidType fluid) {
     return getData(fluid).still();
   }
 
   /** Gets the still texture for the given fluid */
-  public static ResourceLocation getFlowingTexture(FluidType fluid) {
+  public static Identifier getFlowingTexture(FluidType fluid) {
     return getData(fluid).flowing();
   }
 
   /** Gets the still texture for the given fluid */
   @Nullable
-  public static ResourceLocation getOverlayTexture(FluidType fluid) {
+  public static Identifier getOverlayTexture(FluidType fluid) {
     return getData(fluid).overlay();
   }
 
   /** Gets the still texture for the given fluid */
   @Nullable
-  public static ResourceLocation getCameraTexture(FluidType fluid) {
+  public static Identifier getCameraTexture(FluidType fluid) {
     return getData(fluid).camera();
   }
 

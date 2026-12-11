@@ -6,7 +6,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.ResourceLocationArgument;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import slimeknights.mantle.Mantle;
 import slimeknights.mantle.network.MantleNetwork;
@@ -17,7 +17,7 @@ import java.util.Set;
 
 /** Command that opens a test book */
 public class BookTestCommand {
-  private static final Set<ResourceLocation> BOOK_SUGGESTIONS = new HashSet<>();
+  private static final Set<Identifier> BOOK_SUGGESTIONS = new HashSet<>();
 
   /**
    * Registers this sub command with the root command
@@ -34,7 +34,7 @@ public class BookTestCommand {
    * Adds a book suggestion to the list of suggestions
    * @param suggestion The suggestion to be added
    */
-  public static void addBookSuggestion(ResourceLocation suggestion) {
+  public static void addBookSuggestion(Identifier suggestion) {
     BOOK_SUGGESTIONS.add(suggestion);
   }
 
@@ -42,7 +42,7 @@ public class BookTestCommand {
    * Gets all book suggestions
    * @return The suggestions as stream
    */
-  public static Iterable<ResourceLocation> getBookSuggestions() {
+  public static Iterable<Identifier> getBookSuggestions() {
     return BOOK_SUGGESTIONS;
   }
 
@@ -53,7 +53,7 @@ public class BookTestCommand {
    * @throws  CommandSyntaxException if player is not a player
    */
   private static int runBook(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-    ResourceLocation book = ResourceLocationArgument.getId(context, "id");
+    Identifier book = ResourceLocationArgument.getId(context, "id");
 
     CommandSourceStack source = context.getSource();
     MantleNetwork.INSTANCE.sendTo(new OpenNamedBookPacket(book), source.getPlayerOrException());

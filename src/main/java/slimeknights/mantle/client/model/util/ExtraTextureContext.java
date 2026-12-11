@@ -3,7 +3,7 @@ package slimeknights.mantle.client.model.util;
 import com.google.common.collect.ImmutableMap;
 import io.github.fabricators_of_create.porting_lib.models.geometry.IGeometryBakingContext;
 import net.minecraft.client.resources.model.Material;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.InventoryMenu;
 
 import java.util.Map;
@@ -30,7 +30,7 @@ public class ExtraTextureContext extends GeometryContextWrapper {
    * @param name     Texture name, if it matches texture is returned
    * @param texture  Texture path
    */
-  public ExtraTextureContext(IGeometryBakingContext base, String name, ResourceLocation texture) {
+  public ExtraTextureContext(IGeometryBakingContext base, String name, Identifier texture) {
     super(base);
     this.textures = ImmutableMap.of(name, new Material(InventoryMenu.BLOCK_ATLAS, texture));
   }

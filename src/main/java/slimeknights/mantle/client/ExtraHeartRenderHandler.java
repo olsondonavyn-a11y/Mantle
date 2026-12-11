@@ -4,12 +4,12 @@ import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -24,9 +24,9 @@ import io.github.fabricators_of_create.porting_lib.event.client.OverlayRenderCal
 import java.util.Random;
 
 public class ExtraHeartRenderHandler {
-  private static final ResourceLocation ICON_HEARTS = new ResourceLocation(Mantle.modId, "textures/gui/hearts.png");
-  private static final ResourceLocation ICON_ABSORB = new ResourceLocation(Mantle.modId, "textures/gui/absorb.png");
-  private static final ResourceLocation ICON_VANILLA = Gui.GUI_ICONS_LOCATION;
+  private static final Identifier ICON_HEARTS = new Identifier(Mantle.modId, "textures/gui/hearts.png");
+  private static final Identifier ICON_ABSORB = new Identifier(Mantle.modId, "textures/gui/absorb.png");
+  private static final Identifier ICON_VANILLA = Gui.GUI_ICONS_LOCATION;
 
   private final Minecraft mc = Minecraft.getInstance();
 
@@ -49,7 +49,7 @@ public class ExtraHeartRenderHandler {
    * @param width        Width to draw
    * @param height       Height to draw
    */
-  private void blit(GuiGraphics guiGraphics, ResourceLocation texture, int x, int y, int textureX, int textureY, int width, int height) {
+  private void blit(GuiGraphics guiGraphics, Identifier texture, int x, int y, int textureX, int textureY, int width, int height) {
     guiGraphics.blit(texture, x, y, textureX, textureY, width, height);
   }
 
@@ -271,7 +271,7 @@ public class ExtraHeartRenderHandler {
    * @param count        Number to render
    * @param absorb       If true, render absorption hearts
    */
-  private void renderCustomHearts(GuiGraphics guiGraphics, ResourceLocation texture, int xBasePos, int yBasePos, int potionOffset, int count, boolean absorb) {
+  private void renderCustomHearts(GuiGraphics guiGraphics, Identifier texture, int xBasePos, int yBasePos, int potionOffset, int count, boolean absorb) {
     int regenOffset = absorb ? 10 : 0;
     for (int iter = 0; iter < count / 20; iter++) {
       int renderHearts = (count - 20 * (iter + 1)) / 2;

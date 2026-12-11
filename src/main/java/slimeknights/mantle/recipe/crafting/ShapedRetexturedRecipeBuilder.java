@@ -4,7 +4,7 @@
 //import lombok.RequiredArgsConstructor;
 //import net.minecraft.data.recipes.RecipeOutput;
 //import net.minecraft.data.recipes.ShapedRecipeBuilder;
-//import net.minecraft.resources.ResourceLocation;
+//import net.minecraft.resources.Identifier;
 //import net.minecraft.tags.TagKey;
 //import net.minecraft.world.item.Item;
 //import net.minecraft.world.item.crafting.Ingredient;
@@ -65,7 +65,7 @@
 //   * @param output   Recipe output
 //   * @param location Recipe location
 //   */
-//  public void build(RecipeOutput output, ResourceLocation location) {
+//  public void build(RecipeOutput output, Identifier location) {
 //    this.validate();
 //    parent.save(base -> output.accept(new Result(base, texture, matchAll)), location);
 //  }
@@ -97,7 +97,7 @@
 //    }
 //
 //    @Override
-//    public ResourceLocation getId() {
+//    public Identifier getId() {
 //      return base.getId();
 //    }
 //
@@ -116,7 +116,7 @@
 //
 //    @Nullable
 //    @Override
-//    public ResourceLocation getAdvancementId() {
+//    public Identifier getAdvancementId() {
 //      return base.getAdvancementId();
 //    }
 //  }

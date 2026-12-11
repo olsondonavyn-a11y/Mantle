@@ -14,7 +14,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.ResourceLocationArgument;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.tags.TagFile;
@@ -66,7 +66,7 @@ public class DumpTagCommand {
   }
 
   /** Parses a tag from the resource list */
-  public static void parseTag(List<Resource> resources, List<TagLoader.EntryWithSource> list, ResourceLocation regName, ResourceLocation tagName, ResourceLocation path) {
+  public static void parseTag(List<Resource> resources, List<TagLoader.EntryWithSource> list, Identifier regName, Identifier tagName, Identifier path) {
     for (Resource resource : resources) {
       String packId = resource.sourcePackId();
       try (Reader reader = resource.openAsReader()) {
@@ -115,11 +115,11 @@ public class DumpTagCommand {
    * @throws CommandSyntaxException  If invalid values are passed
    */
   private static <T> int runGeneric(CommandContext<CommandSourceStack> context, Registry<T> registry, Action action) throws CommandSyntaxException {
-    ResourceLocation regName = registry.key().location();
-    ResourceLocation name = context.getArgument("name", ResourceLocation.class);
+    Identifier regName = registry.key().location();
+    Identifier name = context.getArgument("name", Identifier.class);
     ResourceManager manager = context.getSource().getServer().getResourceManager();
 
-    ResourceLocation path = new ResourceLocation(name.getNamespace(), TagManager.getTagDir(registry.key()) + "/" + name.getPath() + ".json");
+    Identifier path = new Identifier(name.getNamespace(), TagManager.getTagDir(registry.key()) + "/" + name.getPath() + ".json");
 
     // if the tag file does not exist, only error if the tag is unknown
     List<Resource> resources = manager.getResourceStack(path);

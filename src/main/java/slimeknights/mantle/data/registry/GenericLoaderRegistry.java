@@ -7,7 +7,7 @@ import com.google.gson.JsonSyntaxException;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import slimeknights.mantle.data.gson.GenericRegisteredSerializer;
 import slimeknights.mantle.data.loadable.Loadable;
 import slimeknights.mantle.data.loadable.field.LoadableField;
@@ -41,7 +41,7 @@ public class GenericLoaderRegistry<T extends IHaveLoader> implements Loadable<T>
   }
 
   /** Registers a deserializer by name */
-  public void register(ResourceLocation name, IGenericLoader<? extends T> loader) {
+  public void register(Identifier name, IGenericLoader<? extends T> loader) {
     loaders.register(name, loader);
   }
 

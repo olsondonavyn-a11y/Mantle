@@ -2,7 +2,7 @@ package slimeknights.mantle.recipe.data;
 
 import io.github.fabricators_of_create.porting_lib.fluids.FluidStack;
 import lombok.RequiredArgsConstructor;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.material.Fluid;
 import slimeknights.mantle.data.loadable.Loadable;
 import slimeknights.mantle.data.loadable.Loadables;
@@ -20,7 +20,7 @@ public class FluidNameIngredient extends FluidIngredient {
     LongLoadable.FROM_ONE.requiredField("amount", i -> i.amount),
     FluidNameIngredient::new);
 
-  private final ResourceLocation fluidName;
+  private final Identifier fluidName;
   private final long amount;
 
   @Override

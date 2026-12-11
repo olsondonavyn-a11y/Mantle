@@ -13,7 +13,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
@@ -43,7 +43,7 @@ public class FluidContainerTransferManager extends SimpleJsonResourceReloadListe
   public static final String FOLDER = "mantle/fluid_transfer";
   /** GSON instance */
   public static final Gson GSON = (new GsonBuilder())
-    .registerTypeAdapter(ResourceLocation.class, new ResourceLocation.Serializer())
+    .registerTypeAdapter(Identifier.class, new Identifier.Serializer())
     .registerTypeHierarchyAdapter(IFluidContainerTransfer.class, TRANSFER_LOADERS)
     .setPrettyPrinting()
     .disableHtmlEscaping()
@@ -90,7 +90,7 @@ public class FluidContainerTransferManager extends SimpleJsonResourceReloadListe
 
   /** Loads transfer from JSON */
   @Nullable
-  private IFluidContainerTransfer loadFluidTransfer(ResourceLocation key, JsonObject json) {
+  private IFluidContainerTransfer loadFluidTransfer(Identifier key, JsonObject json) {
     try {
       if (!json.has(ResourceConditions.CONDITIONS_KEY) || CraftingHelper.processConditions(GsonHelper.getAsJsonArray(json, ResourceConditions.CONDITIONS_KEY))) {
         return GSON.fromJson(json, IFluidContainerTransfer.class);
@@ -102,7 +102,7 @@ public class FluidContainerTransferManager extends SimpleJsonResourceReloadListe
   }
 
   @Override
-  protected void apply(Map<ResourceLocation,JsonElement> splashList, ResourceManager manager, ProfilerFiller profiler) {
+  protected void apply(Map<Identifier,JsonElement> splashList, ResourceManager manager, ProfilerFiller profiler) {
     long time = System.nanoTime();
     this.transfers = splashList.entrySet().stream()
                                .map(entry -> loadFluidTransfer(entry.getKey(), entry.getValue().getAsJsonObject()))
@@ -133,7 +133,7 @@ public class FluidContainerTransferManager extends SimpleJsonResourceReloadListe
   }
 
   @Override
-  public ResourceLocation getFabricId() {
+  public Identifier getFabricId() {
     return Mantle.getResource("fluid_container_transfer_manager");
   }
 }

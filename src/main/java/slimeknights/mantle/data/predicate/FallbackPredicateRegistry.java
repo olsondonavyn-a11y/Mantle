@@ -4,7 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
 import lombok.RequiredArgsConstructor;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import slimeknights.mantle.Mantle;
 import slimeknights.mantle.data.loadable.record.RecordLoadable;
 import slimeknights.mantle.util.JsonHelper;
@@ -41,7 +41,7 @@ public class FallbackPredicateRegistry<T,F> extends PredicateRegistry<T> {
     }
     // identify type key, and the object we will load from
     JsonObject object;
-    ResourceLocation type;
+    Identifier type;
     if (element.isJsonObject()) {
       object = element.getAsJsonObject();
       type = JsonHelper.getResourceLocation(object, "type");

@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import lombok.Getter;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import javax.annotation.Nullable;
 
@@ -12,7 +12,7 @@ public class JsonCondition {
   @Getter
   private final ResourceCondition conditionJsonProvider;
   @Getter
-  private final ResourceLocation conditionId;
+  private final Identifier conditionId;
   @Getter
   private final JsonObject object;
 
@@ -25,11 +25,11 @@ public class JsonCondition {
     this.object = null;
   }
 
-  public JsonCondition(ResourceLocation id) {
+  public JsonCondition(Identifier id) {
     this(id, null);
   }
 
-  public JsonCondition(ResourceLocation id, JsonObject object) {
+  public JsonCondition(Identifier id, JsonObject object) {
     this.conditionJsonProvider = null;
     this.conditionId = id;
     this.object = object;

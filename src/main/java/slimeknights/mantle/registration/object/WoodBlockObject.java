@@ -2,7 +2,7 @@ package slimeknights.mantle.registration.object;
 
 import lombok.Getter;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -48,7 +48,7 @@ public class WoodBlockObject extends FenceBuildingBlockObject {
   @Getter
   private final TagKey<Item> logItemTag;
 
-  public WoodBlockObject(ResourceLocation name, WoodType woodType, BuildingBlockObject planks,
+  public WoodBlockObject(Identifier name, WoodType woodType, BuildingBlockObject planks,
                          Supplier<? extends Block> log, Supplier<? extends Block> strippedLog, Supplier<? extends Block> wood, Supplier<? extends Block> strippedWood,
                          Supplier<? extends FenceBlock> fence, Supplier<? extends FenceGateBlock> fenceGate, Supplier<? extends DoorBlock> door, Supplier<? extends TrapDoorBlock> trapdoor,
                          Supplier<? extends PressurePlateBlock> pressurePlate, Supplier<? extends ButtonBlock> button,
@@ -66,12 +66,12 @@ public class WoodBlockObject extends FenceBuildingBlockObject {
     this.button = button;
     this.sign = sign;
     this.wallSign = wallSign;
-    ResourceLocation tagName = new ResourceLocation(name.getNamespace(), name.getPath() + "_logs");
+    Identifier tagName = new Identifier(name.getNamespace(), name.getPath() + "_logs");
     this.logBlockTag = TagKey.create(Registries.BLOCK, tagName);
     this.logItemTag = TagKey.create(Registries.ITEM, tagName);
   }
 
-  public WoodBlockObject(ResourceLocation name, WoodType woodType, BuildingBlockObject planks,
+  public WoodBlockObject(Identifier name, WoodType woodType, BuildingBlockObject planks,
                          Block log, Block strippedLog, Block wood, Block strippedWood,
                          Block fence, Block fenceGate, Block door, Block trapdoor,
                          Block pressurePlate, Block button, Block sign, Block wallSign) {
@@ -88,7 +88,7 @@ public class WoodBlockObject extends FenceBuildingBlockObject {
     this.button = getCastedHolder(Registry.BLOCK, button);
     this.sign = getCastedHolder(Registry.BLOCK, sign);
     this.wallSign = getCastedHolder(Registry.BLOCK, wallSign);
-    ResourceLocation tagName = new ResourceLocation(name.getNamespace(), name.getPath() + "_logs");
+    Identifier tagName = new Identifier(name.getNamespace(), name.getPath() + "_logs");
     this.logBlockTag = TagKey.create(Registries.BLOCK, tagName);
     this.logItemTag = TagKey.create(Registries.ITEM, tagName);
   }

@@ -2,7 +2,7 @@ package slimeknights.mantle.client.screen;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
 // a vertical slider!
@@ -118,7 +118,7 @@ public class SliderWidget extends Widget {
   }
 
   @Override
-  public void draw(GuiGraphics guiGraphics, ResourceLocation texture) {
+  public void draw(GuiGraphics guiGraphics, Identifier texture) {
     if (this.hidden) {
       return;
     }

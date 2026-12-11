@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.Item;
@@ -31,7 +31,7 @@ import java.util.stream.Stream;
 
 import net.minecraft.core.Registry;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.Item;
@@ -59,7 +59,7 @@ public class RecipeHelper {
    * @param <C>      Return type
    * @return  Optional of the recipe, or empty if the recipe is missing
    */
-  public static <C extends Recipe<?>> Optional<C> getRecipe(RecipeManager manager, ResourceLocation name, Class<C> clazz) {
+  public static <C extends Recipe<?>> Optional<C> getRecipe(RecipeManager manager, Identifier name, Class<C> clazz) {
     return manager.byKey(name).filter(clazz::isInstance).map(clazz::cast);
   }
 
@@ -165,7 +165,7 @@ public class RecipeHelper {
    */
   public static FluidStack deserializeFluidStack(JsonObject json) {
     String fluidName = GsonHelper.getAsString(json, "fluid");
-    Fluid fluid = BuiltInRegistries.FLUID.get(ResourceLocation.parse(fluidName));
+    Fluid fluid = BuiltInRegistries.FLUID.get(Identifier.parse(fluidName));
     if (fluid == null || fluid == Fluids.EMPTY) {
       throw new JsonSyntaxException("Unknown fluid " + fluidName);
     }
@@ -183,7 +183,7 @@ public class RecipeHelper {
    * @throws JsonSyntaxException  If the key is missing, or the value is not the right class
    */
   public static <C> C deserializeItem(String name, String key, Class<C> clazz) {
-    Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(name));
+    Item item = BuiltInRegistries.ITEM.get(Identifier.parse(name));
     if (item == null) {
       throw new JsonSyntaxException("Invalid " + key + ": Unknown item " + name + "'");
     }

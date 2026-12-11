@@ -27,7 +27,7 @@ import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.ModelState;
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -68,12 +68,12 @@ public class RetexturedModel implements IUnbakedGeometry<RetexturedModel> {
   private final Set<String> retextured;
 
   @Override
-  public void resolveParents(Function<ResourceLocation,UnbakedModel> modelGetter, BlockModel owner) {
+  public void resolveParents(Function<Identifier,UnbakedModel> modelGetter, BlockModel owner) {
     model.resolveParents(modelGetter, owner);
   }
 
   @Override
-  public BakedModel bake(BlockModel owner, ModelBaker baker, Function<Material,TextureAtlasSprite> spriteGetter, ModelState transform, ItemOverrides overrides, ResourceLocation location, boolean isGui3d) {
+  public BakedModel bake(BlockModel owner, ModelBaker baker, Function<Material,TextureAtlasSprite> spriteGetter, ModelState transform, ItemOverrides overrides, Identifier location, boolean isGui3d) {
     // bake the model and return
     BakedModel baked = model.bake(owner, baker, spriteGetter, transform, overrides, location, isGui3d);
     return new Baked(baked, owner, model, transform, getAllRetextured(owner, this.model, retextured));
@@ -142,7 +142,7 @@ public class RetexturedModel implements IUnbakedGeometry<RetexturedModel> {
   /** Baked variant of the model, used to swap out quads based on the texture */
   public static class Baked extends DynamicBakedWrapper<BakedModel> implements CustomParticleIconModel {
     /** Cache of texture name to baked model */
-    private final Map<ResourceLocation,BakedModel> cache = new ConcurrentHashMap<>();
+    private final Map<Identifier,BakedModel> cache = new ConcurrentHashMap<>();
     /* Properties for rebaking */
     private final BlockModel owner;
     private final SimpleBlockModel model;
@@ -163,7 +163,7 @@ public class RetexturedModel implements IUnbakedGeometry<RetexturedModel> {
      * @param name  Texture location
      * @return  Retextured model
      */
-    private BakedModel getRetexturedModel(ResourceLocation name) {
+    private BakedModel getRetexturedModel(Identifier name) {
       return model.bakeDynamic(new RetexturedContext(owner, retextured, name), transform);
     }
 
@@ -244,7 +244,7 @@ public class RetexturedModel implements IUnbakedGeometry<RetexturedModel> {
      * @param retextured  Set of textures that should be retextured
      * @param texture     New texture to replace those in the set
      */
-    public RetexturedContext(BlockModel base, Set<String> retextured, ResourceLocation texture) {
+    public RetexturedContext(BlockModel base, Set<String> retextured, Identifier texture) {
       super(base);
       this.retextured = retextured;
       this.texture = new Material(InventoryMenu.BLOCK_ATLAS, texture);

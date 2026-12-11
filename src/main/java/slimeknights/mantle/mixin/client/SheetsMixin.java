@@ -2,7 +2,7 @@ package slimeknights.mantle.mixin.client;
 
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.resources.model.Material;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -17,14 +17,14 @@ public class SheetsMixin {
 
   @Shadow
   @Final
-  public static ResourceLocation SIGN_SHEET;
+  public static Identifier SIGN_SHEET;
 
   @Inject(method = "createSignMaterial", at = @At("HEAD"), cancellable = true)
   private static void fixMantleSigns(WoodType oldWoodType, CallbackInfoReturnable<Material> cir) {
     RegistrationHelper.forEachWoodType(woodType -> {
       if(woodType == oldWoodType) {
-        ResourceLocation location = new ResourceLocation(woodType.name());
-        cir.setReturnValue(new Material(SIGN_SHEET, new ResourceLocation(location.getNamespace(), "entity/signs/" + location.getPath())));
+        Identifier location = new Identifier(woodType.name());
+        cir.setReturnValue(new Material(SIGN_SHEET, new Identifier(location.getNamespace(), "entity/signs/" + location.getPath())));
       }
     });
   }

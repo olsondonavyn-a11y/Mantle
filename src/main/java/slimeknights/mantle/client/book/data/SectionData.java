@@ -5,7 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import io.github.fabricators_of_create.porting_lib.common.util.TrueCondition;
 import net.minecraft.advancements.AdvancementProgress;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import slimeknights.mantle.client.book.BookLoader;
 import slimeknights.mantle.client.book.data.content.ContentError;
@@ -34,7 +34,7 @@ public class SectionData implements IDataItem, IConditional {
   public JsonCondition condition = new JsonCondition(TrueCondition.ID, new JsonObject());
 
   /** Contains arbitrary data to be used by custom transformers and other things */
-  public Map<ResourceLocation, JsonElement> extraData = Collections.emptyMap();
+  public Map<Identifier, JsonElement> extraData = Collections.emptyMap();
 
   public transient int unnamedPageCounter = 0;
   public transient BookData parent;

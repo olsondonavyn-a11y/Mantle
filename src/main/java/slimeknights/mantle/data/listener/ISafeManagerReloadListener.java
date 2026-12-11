@@ -1,7 +1,7 @@
 package slimeknights.mantle.data.listener;
 
 import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import slimeknights.mantle.Mantle;
@@ -24,7 +24,7 @@ public interface ISafeManagerReloadListener extends ResourceManagerReloadListene
    */
   void onReloadSafe(ResourceManager resourceManager);
 
-  static ISafeManagerReloadListener create(ResourceLocation id, Consumer<ResourceManager> managerReloadListener) {
+  static ISafeManagerReloadListener create(Identifier id, Consumer<ResourceManager> managerReloadListener) {
     return new IdentifiableISafeManagerReloadListener(id) {
       @Override
       public void onReloadSafe(ResourceManager resourceManager) {

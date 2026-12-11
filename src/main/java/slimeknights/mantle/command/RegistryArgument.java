@@ -9,7 +9,7 @@ import net.minecraft.commands.arguments.ResourceLocationArgument;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * Argument type that supports any vanilla registry. Due to the lack of context, not a true argument type but rather helpers
@@ -19,13 +19,13 @@ public class RegistryArgument {
   private static final DynamicCommandExceptionType NOT_FOUND = new DynamicCommandExceptionType(name -> Component.translatable("command.mantle.registry.not_found", name));
 
   /** Creates an argument instance */
-  public static ArgumentType<ResourceLocation> registry() {
+  public static ArgumentType<Identifier> registry() {
     return ResourceLocationArgument.id();
   }
 
   /** Gets the result of this argument */
   public static Registry<?> getResult(CommandContext<? extends SharedSuggestionProvider> pContext, String pName) throws CommandSyntaxException {
-    ResourceLocation name = pContext.getArgument(pName, ResourceLocation.class);
+    Identifier name = pContext.getArgument(pName, Identifier.class);
     return pContext.getSource().registryAccess()
                    .registry(ResourceKey.createRegistryKey(name))
                    .orElseThrow(() -> NOT_FOUND.create(name));

@@ -5,7 +5,7 @@ import io.github.fabricators_of_create.porting_lib.models.geometry.IGeometryBaki
 import io.github.fabricators_of_create.porting_lib.render_types.RenderTypeGroup;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.resources.model.Material;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -64,7 +64,7 @@ public class GeometryContextWrapper implements IGeometryBakingContext {
   }
 
   @Override
-  public @Nullable ResourceLocation getRenderTypeHint() {
+  public @Nullable Identifier getRenderTypeHint() {
     return base.getRenderTypeHint();
   }
 
@@ -74,7 +74,7 @@ public class GeometryContextWrapper implements IGeometryBakingContext {
   }
 
   @Override
-  public RenderTypeGroup getRenderType(ResourceLocation name) {
+  public RenderTypeGroup getRenderType(Identifier name) {
     return base.getRenderType(name);
   }
 }

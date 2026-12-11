@@ -11,7 +11,7 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.ClickEvent.Action;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -82,22 +82,22 @@ public class DumpAllTagsCommand {
    * @return  Integer return
    */
   private static int runForFolder(CommandContext<CommandSourceStack> context, ResourceKey<? extends Registry<?>> key, File output) {
-    Map<ResourceLocation,List<TagLoader.EntryWithSource>> foundTags = Maps.newHashMap();
+    Map<Identifier,List<TagLoader.EntryWithSource>> foundTags = Maps.newHashMap();
     MinecraftServer server = context.getSource().getServer();
     ResourceManager manager = server.getResourceManager();
-    ResourceLocation tagType = key.location();
+    Identifier tagType = key.location();
 
     // iterate all tags from the datapack
     String dataPackFolder = TagManager.getTagDir(key);
-    for (Map.Entry<ResourceLocation,List<Resource>> entry : manager.listResourceStacks(dataPackFolder, fileName -> fileName.getPath().endsWith(".json")).entrySet()) {
-      ResourceLocation resourcePath = entry.getKey();
-      ResourceLocation tagId = JsonHelper.localize(resourcePath, dataPackFolder, ".json");
+    for (Map.Entry<Identifier,List<Resource>> entry : manager.listResourceStacks(dataPackFolder, fileName -> fileName.getPath().endsWith(".json")).entrySet()) {
+      Identifier resourcePath = entry.getKey();
+      Identifier tagId = JsonHelper.localize(resourcePath, dataPackFolder, ".json");
       DumpTagCommand.parseTag(entry.getValue(), foundTags.computeIfAbsent(resourcePath, id -> new ArrayList<>()), tagType, tagId, resourcePath);
     }
 
     // save all tags
-    for (Entry<ResourceLocation, List<TagLoader.EntryWithSource>> entry : foundTags.entrySet()) {
-      ResourceLocation location = entry.getKey();
+    for (Entry<Identifier, List<TagLoader.EntryWithSource>> entry : foundTags.entrySet()) {
+      Identifier location = entry.getKey();
       Path path = output.toPath().resolve(location.getNamespace() + "/" + location.getPath());
       // TODO: is it worth including the sources anywhere in the dump?
       DumpTagCommand.saveTag(entry.getValue(), path);

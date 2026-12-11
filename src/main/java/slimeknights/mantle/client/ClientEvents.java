@@ -19,7 +19,7 @@ import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.blockentity.SignRenderer;
 import net.minecraft.client.resources.model.Material;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.level.GameType;
@@ -72,8 +72,8 @@ public class ClientEvents implements ClientModInitializer {
   public void onInitializeClient() {
     onConstruct();
     RegistrationHelper.forEachWoodType(woodType ->  {
-      ResourceLocation location = new ResourceLocation(woodType.name());
-      Sheets.SIGN_MATERIALS.put(woodType, new Material(SIGN_SHEET, new ResourceLocation(location.getNamespace(), "entity/signs/" + location.getPath())));
+      Identifier location = new Identifier(woodType.name());
+      Sheets.SIGN_MATERIALS.put(woodType, new Material(SIGN_SHEET, new Identifier(location.getNamespace(), "entity/signs/" + location.getPath())));
     });
 
     BookLoader.registerBook(Mantle.getResource("test"), new FileRepository(Mantle.getResource("books/test")));
@@ -86,7 +86,7 @@ public class ClientEvents implements ClientModInitializer {
     MantleNetwork.INSTANCE.network.initClientListener();
   }
 
-  static void registerModelLoaders(Map<ResourceLocation, IGeometryLoader<?>> loaders) {
+  static void registerModelLoaders(Map<Identifier, IGeometryLoader<?>> loaders) {
     // standard models - useful in resource packs for any model
     event.register("connected", ConnectedModel.LOADER);
     event.register("item_layer", MantleItemLayerModel.LOADER);

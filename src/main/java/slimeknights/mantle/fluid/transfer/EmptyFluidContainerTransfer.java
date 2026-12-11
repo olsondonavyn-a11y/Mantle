@@ -13,7 +13,7 @@ import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -30,7 +30,7 @@ import java.util.function.Consumer;
 /** Fluid transfer info that empties a fluid from an item */
 @RequiredArgsConstructor
 public class EmptyFluidContainerTransfer implements IFluidContainerTransfer {
-  public static final ResourceLocation ID = Mantle.getResource("empty_item");
+  public static final Identifier ID = Mantle.getResource("empty_item");
 
   private final Ingredient input;
   private final ItemOutput filled;

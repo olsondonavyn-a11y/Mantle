@@ -36,7 +36,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.Direction.Plane;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
@@ -89,7 +89,7 @@ public class ConnectedModel implements IUnbakedGeometry<ConnectedModel> {
   private Map<String,Material> extraTextures;
 
   @Override
-  public Collection<Material> getMaterials(IGeometryBakingContext owner, Function<ResourceLocation,UnbakedModel> modelGetter, Set<Pair<String,String>> missingTextureErrors) {
+  public Collection<Material> getMaterials(IGeometryBakingContext owner, Function<Identifier,UnbakedModel> modelGetter, Set<Pair<String,String>> missingTextureErrors) {
     Collection<Material> textures = model.getMaterials(owner, modelGetter, missingTextureErrors);
     // for all connected textures, add suffix textures
     Map<String, Material> extraTextures = new HashMap<>();
@@ -101,8 +101,8 @@ public class ConnectedModel implements IUnbakedGeometry<ConnectedModel> {
         continue;
       }
       Material base = owner.getMaterial(name);
-      ResourceLocation atlas = base.atlasLocation();
-      ResourceLocation texture = base.texture();
+      Identifier atlas = base.atlasLocation();
+      Identifier texture = base.texture();
       String namespace = texture.getNamespace();
       String path = texture.getPath();
 
@@ -120,7 +120,7 @@ public class ConnectedModel implements IUnbakedGeometry<ConnectedModel> {
           if (owner.hasMaterial(suffixedName)) {
             mat = owner.getMaterial(suffixedName);
           } else {
-            mat = new Material(atlas, ResourceLocation.fromNamespaceAndPath(namespace, path + "/" + suffix));
+            mat = new Material(atlas, Identifier.fromNamespaceAndPath(namespace, path + "/" + suffix));
           }
           textures.add(mat);
           // cache the texture name, we use it a lot in rebaking

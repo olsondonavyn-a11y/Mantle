@@ -6,7 +6,7 @@ import io.github.fabricators_of_create.porting_lib.fluids.PortingLibFluids;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.Accessors;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import slimeknights.mantle.data.loadable.common.ColorLoadable;
 import slimeknights.mantle.util.IdExtender.LocationExtender;
 import slimeknights.mantle.util.JsonHelper;
@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 import java.util.Objects;
 
 /** Record representing a fluid texture */
-public record FluidTexture(ResourceLocation still, ResourceLocation flowing, @Nullable ResourceLocation overlay, @Nullable ResourceLocation camera, int color) {
+public record FluidTexture(Identifier still, Identifier flowing, @Nullable Identifier overlay, @Nullable Identifier camera, int color) {
 
   /** Serializes this to JSON */
   public JsonObject serialize() {
@@ -35,11 +35,11 @@ public record FluidTexture(ResourceLocation still, ResourceLocation flowing, @Nu
 
   /** Deserializes this from JSON */
   public static FluidTexture deserialize(JsonObject json) {
-    ResourceLocation still = JsonHelper.getResourceLocation(json, "still");
-    ResourceLocation flowing = JsonHelper.getResourceLocation(json, "flowing");
+    Identifier still = JsonHelper.getResourceLocation(json, "still");
+    Identifier flowing = JsonHelper.getResourceLocation(json, "flowing");
     //noinspection ConstantConditions
-    ResourceLocation overlay = JsonHelper.getResourceLocation(json, "overlay", null);
-    ResourceLocation camera = null;
+    Identifier overlay = JsonHelper.getResourceLocation(json, "overlay", null);
+    Identifier camera = null;
     if (json.has("camera")) {
       camera = LocationExtender.INSTANCE.wrap(JsonHelper.getResourceLocation(json, "camera"), "textures/", ".png");
     }
@@ -54,12 +54,12 @@ public record FluidTexture(ResourceLocation still, ResourceLocation flowing, @Nu
   @RequiredArgsConstructor
   public static class Builder {
     private final FluidType fluid;
-    private ResourceLocation still;
-    private ResourceLocation flowing;
+    private Identifier still;
+    private Identifier flowing;
     @Nullable
-    private ResourceLocation overlay = null;
+    private Identifier overlay = null;
     @Nullable
-    private ResourceLocation camera = null;
+    private Identifier camera = null;
     private int color = -1;
 
     /**
@@ -81,7 +81,7 @@ public record FluidTexture(ResourceLocation still, ResourceLocation flowing, @Nu
      * @param camera   If true, include a camera texture
      * @return  Builder instance
      */
-    public Builder textures(ResourceLocation path, boolean overlay, boolean camera) {
+    public Builder textures(Identifier path, boolean overlay, boolean camera) {
       still(LocationExtender.INSTANCE.suffix(path, "still"));
       flowing(LocationExtender.INSTANCE.suffix(path, "flowing"));
       if (overlay) {

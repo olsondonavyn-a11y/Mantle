@@ -3,7 +3,7 @@ package slimeknights.mantle.client.screen;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 // TODO: class needs some rewrites
 public class ScalableElementScreen extends ElementScreen {
@@ -16,7 +16,7 @@ public class ScalableElementScreen extends ElementScreen {
     super(x, y, w, h);
   }
 
-  public int drawScaledX(GuiGraphics guiGraphics, ResourceLocation texture, int xPos, int yPos, int width) {
+  public int drawScaledX(GuiGraphics guiGraphics, Identifier texture, int xPos, int yPos, int width) {
     for (int i = 0; i < width / this.w; i++) {
       this.draw(guiGraphics, texture, xPos + i * this.w, yPos);
     }
@@ -29,7 +29,7 @@ public class ScalableElementScreen extends ElementScreen {
     return width;
   }
 
-  public int drawScaledY(GuiGraphics guiGraphics, ResourceLocation texture, int xPos, int yPos, int height) {
+  public int drawScaledY(GuiGraphics guiGraphics, Identifier texture, int xPos, int yPos, int height) {
     for (int i = 0; i < height / this.h; i++) {
       this.draw(guiGraphics, texture, xPos, yPos + i * this.h);
     }
@@ -51,7 +51,7 @@ public class ScalableElementScreen extends ElementScreen {
    * @param height       Height to draw
    * @return  Width for some reason
    */
-  public int drawScaledYUp(GuiGraphics guiGraphics, ResourceLocation texture, int xPos, int yPos, int height) {
+  public int drawScaledYUp(GuiGraphics guiGraphics, Identifier texture, int xPos, int yPos, int height) {
     // remainder that doesn't fit total height
     int remainder = height % this.h;
     int offset = this.h - remainder;
@@ -62,7 +62,7 @@ public class ScalableElementScreen extends ElementScreen {
     return this.w;
   }
 
-  public int drawScaled(GuiGraphics guiGraphics, ResourceLocation texture, int xPos, int yPos, int width, int height) {
+  public int drawScaled(GuiGraphics guiGraphics, Identifier texture, int xPos, int yPos, int width, int height) {
     // we draw full height row-wise
     int full = height / this.h;
     for (int i = 0; i < full; i++) {

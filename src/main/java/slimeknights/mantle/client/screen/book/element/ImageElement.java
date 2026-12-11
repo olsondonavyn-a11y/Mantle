@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.TextureManager;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import slimeknights.mantle.client.book.data.element.ImageData;
 
 import static java.util.Objects.requireNonNullElse;
@@ -84,7 +84,7 @@ public class ImageElement extends SizedBookElement {
     }
   }
 
-  public static void blitRaw(GuiGraphics guiGraphics, ResourceLocation texture, int x, int y, int w, int h, int minU, int maxU, int minV, int maxV, float tw, float th) {
+  public static void blitRaw(GuiGraphics guiGraphics, Identifier texture, int x, int y, int w, int h, int minU, int maxU, int minV, int maxV, float tw, float th) {
     guiGraphics.innerBlit(texture, x, x + w, y, y + h, 0, minU / tw, maxU / tw, minV / th, maxV / th);
   }
 }

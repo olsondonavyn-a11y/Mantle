@@ -4,7 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import io.github.fabricators_of_create.porting_lib.common.util.TrueCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import slimeknights.mantle.Mantle;
 import slimeknights.mantle.client.book.BookLoader;
@@ -26,13 +26,13 @@ import java.util.function.Predicate;
 public class PageData implements IDataItem, IConditional {
 
   public String name = null;
-  public ResourceLocation type = Mantle.getResource("blank");
+  public Identifier type = Mantle.getResource("blank");
   public String data = "";
   public float scale = 1.0F;
   public JsonCondition condition = new JsonCondition(TrueCondition.ID, new JsonObject());
 
   /** Contains arbitrary data to be used by custom transformers and other things */
-  public Map<ResourceLocation, JsonElement> extraData = Collections.emptyMap();
+  public Map<Identifier, JsonElement> extraData = Collections.emptyMap();
 
   public transient SectionData parent;
   public transient BookRepository source;
@@ -178,6 +178,6 @@ public class PageData implements IDataItem, IConditional {
   }
 
   private static class PageTypeOverrider {
-    public ResourceLocation type;
+    public Identifier type;
   }
 }

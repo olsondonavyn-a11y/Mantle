@@ -11,7 +11,7 @@ import lombok.RequiredArgsConstructor;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.util.GsonHelper;
 import slimeknights.mantle.Mantle;
@@ -46,7 +46,7 @@ public abstract class GenericDataProvider implements DataProvider {
    * @param object         Object to save, will be converted using this provider's GSON instance
    * @param keyComparator  Key comparator to use
    */
-  protected void saveJson(CachedOutput output, ResourceLocation location, Object object, @Nullable Comparator<String> keyComparator) {
+  protected void saveJson(CachedOutput output, Identifier location, Object object, @Nullable Comparator<String> keyComparator) {
     try {
       Path path = this.output.getOutputFolder().resolve(Paths.get(type.getDirectory(), location.getNamespace(), folder, location.getPath() + ".json"));
       saveStable(output, gson.toJsonTree(object), path, keyComparator);
@@ -61,7 +61,7 @@ public abstract class GenericDataProvider implements DataProvider {
    * @param location   Location relative to this data provider's root
    * @param object     Object to save, will be converted using this provider's GSON instance
    */
-  protected void saveJson(CachedOutput output, ResourceLocation location, Object object) {
+  protected void saveJson(CachedOutput output, Identifier location, Object object) {
     saveJson(output, location, object, DataProvider.KEY_COMPARATOR);
   }
 
@@ -72,7 +72,7 @@ public abstract class GenericDataProvider implements DataProvider {
    * @param codec      Codec to save the object
    * @param object     Object to save, will be converted using the passed codec
    */
-  protected <T> void saveJson(CachedOutput output, ResourceLocation location, Codec<T> codec, T object) {
+  protected <T> void saveJson(CachedOutput output, Identifier location, Codec<T> codec, T object) {
     saveJson(output, location, codec.encodeStart(JsonOps.INSTANCE, object).getOrThrow());
   }
 

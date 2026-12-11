@@ -5,7 +5,7 @@ import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
@@ -29,7 +29,7 @@ import java.util.ArrayList;
 import static slimeknights.mantle.client.screen.book.Textures.TEX_SMELTING;
 
 public class ContentSmelting extends PageContent {
-  public static final ResourceLocation ID = Mantle.getResource("smelting");
+  public static final Identifier ID = Mantle.getResource("smelting");
 
   private static final NonNullList<ItemStack> FUELS;
 
@@ -97,8 +97,8 @@ public class ContentSmelting extends PageContent {
   public void load() {
     super.load();
 
-    if (!StringUtils.isEmpty(this.recipe) && ResourceLocation.isValidResourceLocation(this.recipe)) {
-      Recipe<?> recipe = Minecraft.getInstance().level.getRecipeManager().byKey(new ResourceLocation(this.recipe)).orElse(null);
+    if (!StringUtils.isEmpty(this.recipe) && Identifier.isValidResourceLocation(this.recipe)) {
+      Recipe<?> recipe = Minecraft.getInstance().level.getRecipeManager().byKey(new Identifier(this.recipe)).orElse(null);
 
       if (recipe instanceof AbstractCookingRecipe) {
         this.input = IngredientData.getItemStackData(NonNullList.of(ItemStack.EMPTY, recipe.getIngredients().get(0).getItems()));

@@ -1,7 +1,7 @@
 package slimeknights.mantle.registration.deferred;
 
 import io.github.fabricators_of_create.porting_lib.util.DeferredRegister;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.StringRepresentable;
 import slimeknights.mantle.registration.object.EnumObject;
 
@@ -38,8 +38,8 @@ public abstract class DeferredRegisterWrapper<T, R extends DeferredRegister<T>> 
    * @param name  Name
    * @return  Resource location string
    */
-  protected ResourceLocation resource(String name) {
-    return ResourceLocation.fromNamespaceAndPath(modID, name);
+  protected Identifier resource(String name) {
+    return Identifier.fromNamespaceAndPath(modID, name);
   }
 
   /**

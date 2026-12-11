@@ -7,7 +7,7 @@ import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffect;
@@ -34,9 +34,9 @@ public class Loadables {
   private Loadables() {}
 
   /** Loadable for a resource location */
-  public static final StringLoadable<ResourceLocation> RESOURCE_LOCATION = StringLoadable.DEFAULT.xmap((s, e) -> {
+  public static final StringLoadable<Identifier> RESOURCE_LOCATION = StringLoadable.DEFAULT.xmap((s, e) -> {
     try {
-      return new ResourceLocation(s);
+      return new Identifier(s);
     } catch (ResourceLocationException ex) {
       throw e.create(ex);
     }

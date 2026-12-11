@@ -16,7 +16,7 @@ import net.minecraft.client.resources.model.Material;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.ModelState;
 import net.minecraft.client.resources.model.UnbakedModel;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.GsonHelper;
 
 import java.util.function.Function;
@@ -45,7 +45,7 @@ public enum FallbackModelLoader implements IGeometryLoader<FallbackModelLoader.B
       if (entry.has("fallback_mod_id")) {
         modId = GsonHelper.getAsString(entry, "fallback_mod_id");
       } else if (entry.has("loader")) {
-        ResourceLocation loader = new ResourceLocation(GsonHelper.getAsString(entry, "loader"));
+        Identifier loader = new Identifier(GsonHelper.getAsString(entry, "loader"));
         modId = loader.getNamespace();
       }
 
@@ -72,12 +72,12 @@ public enum FallbackModelLoader implements IGeometryLoader<FallbackModelLoader.B
    */
   record BlockModelWrapper(BlockModel model) implements IUnbakedGeometry<BlockModelWrapper> {
     @Override
-    public BakedModel bake(BlockModel owner, ModelBaker baker, Function<Material,TextureAtlasSprite> spriteGetter, ModelState modelTransform, ItemOverrides overrides, ResourceLocation modelLocation, boolean isGui3d) {
+    public BakedModel bake(BlockModel owner, ModelBaker baker, Function<Material,TextureAtlasSprite> spriteGetter, ModelState modelTransform, ItemOverrides overrides, Identifier modelLocation, boolean isGui3d) {
       return model.bake(baker, model, spriteGetter, modelTransform, modelLocation, true);
     }
 
     @Override
-    public void resolveParents(Function<ResourceLocation,UnbakedModel> modelGetter, BlockModel context) {
+    public void resolveParents(Function<Identifier,UnbakedModel> modelGetter, BlockModel context) {
       model.resolveParents(modelGetter);
     }
   }

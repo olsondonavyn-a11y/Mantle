@@ -1,7 +1,7 @@
 package slimeknights.mantle.network.packet;
 
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import slimeknights.mantle.client.book.BookLoader;
 import slimeknights.mantle.client.book.data.BookData;
 import slimeknights.mantle.network.packet.OpenNamedBookPacket.ClientOnly;
@@ -9,7 +9,7 @@ import slimeknights.mantle.network.packet.OpenNamedBookPacket.ClientOnly;
 import javax.annotation.Nullable;
 
 /** Packet sent by {@link slimeknights.mantle.command.ClearBookCacheCommand} to reset a book cache */
-public record ClearBookCachePacket(@Nullable ResourceLocation book) implements IThreadsafePacket {
+public record ClearBookCachePacket(@Nullable Identifier book) implements IThreadsafePacket {
   public ClearBookCachePacket(FriendlyByteBuf buffer) {
     this(buffer.readBoolean() ? buffer.readResourceLocation() : null);
   }

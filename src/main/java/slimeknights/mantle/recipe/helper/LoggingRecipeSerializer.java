@@ -1,7 +1,7 @@
 package slimeknights.mantle.recipe.helper;
 
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import slimeknights.mantle.Mantle;
@@ -21,7 +21,7 @@ public interface LoggingRecipeSerializer<T extends Recipe<?>> extends RecipeSeri
    * @throws RuntimeException  If any errors happen, the exception will be logged automatically
    */
   @Nullable
-  T fromNetworkSafe(ResourceLocation id, FriendlyByteBuf buffer);
+  T fromNetworkSafe(Identifier id, FriendlyByteBuf buffer);
 
   /**
    * Write the method to the buffer
@@ -33,7 +33,7 @@ public interface LoggingRecipeSerializer<T extends Recipe<?>> extends RecipeSeri
 
   @Nullable
   @Override
-  default T fromNetwork(ResourceLocation id, FriendlyByteBuf buffer) {
+  default T fromNetwork(Identifier id, FriendlyByteBuf buffer) {
     try {
       return fromNetworkSafe(id, buffer);
     } catch (RuntimeException e) {

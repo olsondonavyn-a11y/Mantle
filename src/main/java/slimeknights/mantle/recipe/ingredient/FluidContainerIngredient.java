@@ -12,7 +12,7 @@ import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.material.Fluid;
@@ -29,7 +29,7 @@ import java.util.Optional;
 /** Ingredient that matches a container of fluid */
 @SuppressWarnings("unused")  // API
 public class FluidContainerIngredient implements CustomIngredient {
-  public static final ResourceLocation ID = Mantle.getResource("fluid_container");
+  public static final Identifier ID = Mantle.getResource("fluid_container");
   public static final Serializer SERIALIZER = new Serializer();
 
   /** Ingredient to use for matching */
@@ -109,7 +109,7 @@ public class FluidContainerIngredient implements CustomIngredient {
   /** Serializer logic */
   private static class Serializer implements CustomIngredientSerializer<FluidContainerIngredient> {
     @Override
-    public ResourceLocation getIdentifier() {
+    public Identifier getIdentifier() {
       return ID;
     }
 

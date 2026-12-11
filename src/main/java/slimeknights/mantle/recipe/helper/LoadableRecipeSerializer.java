@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -47,23 +47,23 @@ public class LoadableRecipeSerializer<T extends Recipe<?>> implements LoggingRec
   }
 
   /** Builds a context for the given ID */
-  protected TypedMapBuilder buildContext(ResourceLocation id) {
+  protected TypedMapBuilder buildContext(Identifier id) {
     return TypedMapBuilder.builder().put(ContextKey.ID, id).put(SERIALIZER, this);
   }
 
   @Override
-  public T fromJson(ResourceLocation id, JsonObject json) {
+  public T fromJson(Identifier id, JsonObject json) {
     return loadable.deserialize(json, buildContext(id).build());
   }
 
   @Override
-  public T fromNetworkSafe(ResourceLocation id, FriendlyByteBuf buffer) {
+  public T fromNetworkSafe(Identifier id, FriendlyByteBuf buffer) {
     return loadable.decode(buffer, buildContext(id).build());
   }
 
   @Nullable
   @Override
-  public T fromNetwork(ResourceLocation id, FriendlyByteBuf buffer) {
+  public T fromNetwork(Identifier id, FriendlyByteBuf buffer) {
     try {
       return fromNetworkSafe(id, buffer);
     } catch (RuntimeException e) {
@@ -85,7 +85,7 @@ public class LoadableRecipeSerializer<T extends Recipe<?>> implements LoggingRec
     }
 
     @Override
-    protected TypedMapBuilder buildContext(ResourceLocation id) {
+    protected TypedMapBuilder buildContext(Identifier id) {
       return super.buildContext(id).put(TYPE, getType()).put(TYPED_SERIALIZER, this);
     }
 
@@ -96,7 +96,7 @@ public class LoadableRecipeSerializer<T extends Recipe<?>> implements LoggingRec
 
     @Nullable
     @Override
-    public T fromNetwork(ResourceLocation id, FriendlyByteBuf buffer) {
+    public T fromNetwork(Identifier id, FriendlyByteBuf buffer) {
       try {
         return fromNetworkSafe(id, buffer);
       } catch (RuntimeException e) {

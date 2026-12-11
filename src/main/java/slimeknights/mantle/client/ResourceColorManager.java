@@ -8,7 +8,7 @@ import lombok.extern.log4j.Log4j2;
 import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.minecraft.network.chat.TextColor;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManager;
 import slimeknights.mantle.Mantle;
@@ -112,7 +112,7 @@ public class ResourceColorManager implements ISafeManagerReloadListener, Identif
   }
 
   @Override
-  public ResourceLocation getFabricId() {
+  public Identifier getFabricId() {
     return Mantle.getResource("resource_color_manager");
   }
 }

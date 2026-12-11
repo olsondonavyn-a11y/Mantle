@@ -6,7 +6,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.ResourceLocationArgument;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import slimeknights.mantle.network.MantleNetwork;
 import slimeknights.mantle.network.packet.ClearBookCachePacket;
@@ -31,7 +31,7 @@ public class ClearBookCacheCommand {
    * @throws CommandSyntaxException if player is not a player
    */
   private static int runBook(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-    ResourceLocation book = ResourceLocationArgument.getId(context, "id");
+    Identifier book = ResourceLocationArgument.getId(context, "id");
     MantleNetwork.INSTANCE.sendTo(new ClearBookCachePacket(book), context.getSource().getPlayerOrException());
     return 0;
   }
@@ -43,7 +43,7 @@ public class ClearBookCacheCommand {
    * @throws  CommandSyntaxException if player is not a player
    */
   private static int runAll(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-    MantleNetwork.INSTANCE.sendTo(new ClearBookCachePacket((ResourceLocation)null), context.getSource().getPlayerOrException());
+    MantleNetwork.INSTANCE.sendTo(new ClearBookCachePacket((Identifier)null), context.getSource().getPlayerOrException());
     return 0;
   }
 }

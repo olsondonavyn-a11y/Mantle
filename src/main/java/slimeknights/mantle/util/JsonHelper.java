@@ -9,7 +9,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonSyntaxException;
 import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -39,7 +39,7 @@ public class JsonHelper {
 
   /** Default GSON instance, use instead of creating a new instance unless you need additional type adapaters */
   public static final Gson DEFAULT_GSON = (new GsonBuilder())
-    .registerTypeAdapter(ResourceLocation.class, new ResourceLocation.Serializer())
+    .registerTypeAdapter(Identifier.class, new Identifier.Serializer())
     .setPrettyPrinting()
     .disableHtmlEscaping()
     .create();
@@ -121,9 +121,9 @@ public class JsonHelper {
    * @param key   Key to fetch
    * @return  Resource location parsed
    */
-  public static ResourceLocation getResourceLocation(JsonObject json, String key) {
+  public static Identifier getResourceLocation(JsonObject json, String key) {
     String text = GsonHelper.getAsString(json, key);
-    ResourceLocation location = ResourceLocation.tryParse(text);
+    Identifier location = Identifier.tryParse(text);
     if (location == null) {
       throw new JsonSyntaxException("Expected " + key + " to be a Resource location, was '" + text + "'");
     }
@@ -137,7 +137,7 @@ public class JsonHelper {
    * @param fallback  Fallback if key is not present
    * @return  Resource location parsed
    */
-  public static ResourceLocation getResourceLocation(JsonObject json, String key, ResourceLocation fallback) {
+  public static Identifier getResourceLocation(JsonObject json, String key, Identifier fallback) {
     if (json.has(key)) {
       return getResourceLocation(json, key);
     }
@@ -150,9 +150,9 @@ public class JsonHelper {
    * @param key   Key to fetch
    * @return  Resource location parsed
    */
-  public static ResourceLocation convertToResourceLocation(JsonElement json, String key) {
+  public static Identifier convertToResourceLocation(JsonElement json, String key) {
     String text = GsonHelper.convertToString(json, key);
-    ResourceLocation location = ResourceLocation.tryParse(text);
+    Identifier location = Identifier.tryParse(text);
     if (location == null) {
       throw new JsonSyntaxException("Expected " + key + " to be a resource location, was '" + text + "'");
     }
@@ -169,7 +169,7 @@ public class JsonHelper {
    * @throws JsonSyntaxException  If something failed to parse
    */
   public static <T> T convertToEntry(Registry<T> registry, JsonElement element, String key) {
-    ResourceLocation name = JsonHelper.convertToResourceLocation(element, key);
+    Identifier name = JsonHelper.convertToResourceLocation(element, key);
     if (registry.containsKey(name)) {
       T value = registry.get(name);
       if (value != null) {
@@ -237,7 +237,7 @@ public class JsonHelper {
    * @return  JSON object, or null if failed to parse
    */
   @Nullable
-  public static JsonObject getJson(Resource resource, ResourceLocation location) {
+  public static JsonObject getJson(Resource resource, Identifier location) {
     try (Reader reader = resource.openAsReader()) {
       return GsonHelper.parse(reader);
     } catch (JsonParseException | IOException e) {
@@ -250,9 +250,9 @@ public class JsonHelper {
   public static List<JsonObject> getFileInAllDomainsAndPacks(ResourceManager manager, String path, @Nullable String preferredPath) {
     return manager
       .getNamespaces().stream()
-      .filter(ResourceLocation::isValidNamespace)
+      .filter(Identifier::isValidNamespace)
       .flatMap(namespace -> {
-        ResourceLocation location = new ResourceLocation(namespace, path);
+        Identifier location = new Identifier(namespace, path);
         return manager.getResourceStack(location).stream()
           .map(preferredPath != null ? resource -> {
             Mantle.logger.warn("Using deprecated path {} in pack {} - use {}:{} instead", location, resource.sourcePackId(), location.getNamespace(), preferredPath);
@@ -300,8 +300,8 @@ public class JsonHelper {
    * @param extension   Extension to trim
    * @return  Localized location
    */
-  public static ResourceLocation localize(ResourceLocation location, String folder, String extension) {
-    return new ResourceLocation(location.getNamespace(), localize(location.getPath(), folder, extension));
+  public static Identifier localize(Identifier location, String folder, String extension) {
+    return new Identifier(location.getNamespace(), localize(location.getPath(), folder, extension));
   }
 
 

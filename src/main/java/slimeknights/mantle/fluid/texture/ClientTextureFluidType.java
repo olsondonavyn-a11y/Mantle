@@ -2,7 +2,7 @@
 //
 //import lombok.RequiredArgsConstructor;
 //import net.minecraft.client.Minecraft;
-//import net.minecraft.resources.ResourceLocation;
+//import net.minecraft.resources.Identifier;
 //
 //import javax.annotation.Nullable;
 //
@@ -18,24 +18,24 @@
 //  }
 //
 //  @Override
-//  public ResourceLocation getStillTexture() {
+//  public Identifier getStillTexture() {
 //    return FluidTextureManager.getStillTexture(type);
 //  }
 //
 //  @Override
-//  public ResourceLocation getFlowingTexture() {
+//  public Identifier getFlowingTexture() {
 //    return FluidTextureManager.getFlowingTexture(type);
 //  }
 //
 //  @Nullable
 //  @Override
-//  public ResourceLocation getOverlayTexture() {
+//  public Identifier getOverlayTexture() {
 //    return FluidTextureManager.getOverlayTexture(type);
 //  }
 //
 //  @Nullable
 //  @Override
-//  public ResourceLocation getRenderOverlayTexture(Minecraft mc) {
+//  public Identifier getRenderOverlayTexture(Minecraft mc) {
 //    return FluidTextureManager.getCameraTexture(type);
 //  }
 //}

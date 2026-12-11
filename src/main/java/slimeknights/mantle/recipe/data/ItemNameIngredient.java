@@ -4,7 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import lombok.RequiredArgsConstructor;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
@@ -18,19 +18,19 @@ import java.util.List;
  * Ingredient for a non-NBT sensitive item from another mod, should never be used outside datagen
  */
 public class ItemNameIngredient extends Ingredient {
-  private final List<ResourceLocation> names;
-  protected ItemNameIngredient(List<ResourceLocation> names) {
+  private final List<Identifier> names;
+  protected ItemNameIngredient(List<Identifier> names) {
     super(names.stream().map(NamedValue::new));
     this.names = names;
   }
 
   /** Creates a new ingredient from a list of names */
-  public static ItemNameIngredient from(List<ResourceLocation> names) {
+  public static ItemNameIngredient from(List<Identifier> names) {
     return new ItemNameIngredient(names);
   }
 
   /** Creates a new ingredient from a list of names */
-  public static ItemNameIngredient from(ResourceLocation... names) {
+  public static ItemNameIngredient from(Identifier... names) {
     return from(Arrays.asList(names));
   }
 
@@ -40,7 +40,7 @@ public class ItemNameIngredient extends Ingredient {
   }
 
   /** Creates a JSON object for a name */
-  private static JsonObject forName(ResourceLocation name) {
+  private static JsonObject forName(Identifier name) {
     JsonObject json = new JsonObject();
     json.addProperty("item", name.toString());
     return json;
@@ -52,7 +52,7 @@ public class ItemNameIngredient extends Ingredient {
       return forName(names.get(0));
     }
     JsonArray array = new JsonArray();
-    for (ResourceLocation name : names) {
+    for (Identifier name : names) {
       array.add(forName(name));
     }
     return array;
@@ -60,7 +60,7 @@ public class ItemNameIngredient extends Ingredient {
 
   @RequiredArgsConstructor
   public static class NamedValue implements Ingredient.Value {
-    private final ResourceLocation name;
+    private final Identifier name;
 
     @Override
     public Collection<ItemStack> getItems() {

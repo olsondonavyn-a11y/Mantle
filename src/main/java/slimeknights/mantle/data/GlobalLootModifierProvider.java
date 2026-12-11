@@ -13,7 +13,7 @@ import io.github.fabricators_of_create.porting_lib.loot.PortingLibLoot;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Tuple;
 
 import java.nio.file.Path;
@@ -62,12 +62,12 @@ public abstract class GlobalLootModifierProvider implements DataProvider
 
     Path forgePath = gen.getOutputFolder().resolve("data/forge/loot_modifiers/global_loot_modifiers.json");
     String modPath = "data/" + modid + "/loot_modifiers/";
-    List<ResourceLocation> entries = new ArrayList<>();
+    List<Identifier> entries = new ArrayList<>();
     ImmutableList.Builder<CompletableFuture<?>> futuresBuilder = new ImmutableList.Builder<>();
 
     toSerialize.forEach(LamdbaExceptionUtils.rethrowBiConsumer((name, pair) ->
     {
-      entries.add(new ResourceLocation(modid, name));
+      entries.add(new Identifier(modid, name));
       Path modifierPath = gen.getOutputFolder().resolve(modPath + name + ".json");
 
       JsonObject json = pair.getB();
@@ -78,7 +78,7 @@ public abstract class GlobalLootModifierProvider implements DataProvider
 
     JsonObject forgeJson = new JsonObject();
     forgeJson.addProperty("replace", this.replace);
-    forgeJson.add("entries", GSON.toJsonTree(entries.stream().map(ResourceLocation::toString).collect(Collectors.toList())));
+    forgeJson.add("entries", GSON.toJsonTree(entries.stream().map(Identifier::toString).collect(Collectors.toList())));
 
     futuresBuilder.add(DataProvider.saveStable(cache, forgeJson, forgePath));
     return CompletableFuture.allOf(futuresBuilder.build().toArray(CompletableFuture[]::new));
