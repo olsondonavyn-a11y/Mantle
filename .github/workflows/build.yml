@@ -12,16 +12,6 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      # TODO: temporary, remove once the Porting Lib source is settled
-      - name: list published Porting Lib versions
-        run: |
-          for repo in releases snapshots; do
-            for module in base config transfer fluids models; do
-              echo "== $repo $module"
-              curl -fsS "https://mvn.devos.one/$repo/io/github/fabricators_of_create/Porting-Lib/$module/maven-metadata.xml" | grep -F '1.21.11' || echo none
-            done
-          done
-
       - uses: actions/checkout@v4
         with:
           repository: Fabricators-of-Create/Porting-Lib
@@ -34,7 +24,7 @@ jobs:
         run: |
           git switch -c 1.21.11
           chmod +x gradlew
-          ./gradlew publishToMavenLocal
+          ./gradlew publishToMavenLocal --continue
 
       - name: build Mantle
         run: |
