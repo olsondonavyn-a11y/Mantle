@@ -23,8 +23,9 @@ jobs:
         working-directory: porting-lib
         run: |
           git switch -c 1.21.11
+          git apply "$GITHUB_WORKSPACE/ci/porting-lib.patch"
           chmod +x gradlew
-          ./gradlew publishToMavenLocal --continue
+          ./gradlew --continue :gametest:publishToMavenLocal :core:publishToMavenLocal :mixin_extensions:publishToMavenLocal :attributes:publishToMavenLocal :base:publishToMavenLocal :common:publishToMavenLocal :config:publishToMavenLocal :entity:publishToMavenLocal :fluids:publishToMavenLocal :item_abilities:publishToMavenLocal :loot:publishToMavenLocal :model_data:publishToMavenLocal :model_loader:publishToMavenLocal :models:publishToMavenLocal :render_types:publishToMavenLocal :resources:publishToMavenLocal :tags:publishToMavenLocal :transfer:publishToMavenLocal
 
       - name: build Mantle
         run: |
