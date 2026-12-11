@@ -38,8 +38,7 @@
     "porting_lib_common": "*",
     "porting_lib_config": "*",
     "porting_lib_fluids": "*",
-    "porting_lib_item_abilities": "*",
-    "porting_lib_loot": "*",
+    "porting_lib_registry": "*",
     "porting_lib_tags": "*",
     "porting_lib_transfer": "*"
   }

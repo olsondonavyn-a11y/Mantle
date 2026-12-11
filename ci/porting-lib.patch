@@ -6110,3 +6110,34 @@ index 526ed37..8b12ce6 100644
 +    "EndermanLeaveBlockGoalMixin"
    ]
  }
+diff --git a/modules/transfer/src/main/java/io/github/fabricators_of_create/porting_lib/transfer/item/ItemHandlerHelper.java b/modules/transfer/src/main/java/io/github/fabricators_of_create/porting_lib/transfer/item/ItemHandlerHelper.java
+index 5b19f8b..3e94097 100644
+--- a/modules/transfer/src/main/java/io/github/fabricators_of_create/porting_lib/transfer/item/ItemHandlerHelper.java
++++ b/modules/transfer/src/main/java/io/github/fabricators_of_create/porting_lib/transfer/item/ItemHandlerHelper.java
+@@ -62,7 +62,7 @@ public class ItemHandlerHelper {
+ 		}
+ 
+ 		// drop remaining itemstack into the world
+-		if (remainder > 0 && !world.isClientSide) {
++		if (remainder > 0 && !world.isClientSide()) {
+ 			ItemEntity entityitem = new ItemEntity(world, player.getX(), player.getY() + 0.5, player.getZ(), stack.copyWithCount((int) remainder));
+ 			entityitem.setPickUpDelay(40);
+ 			entityitem.setDeltaMovement(entityitem.getDeltaMovement().multiply(0, 1, 0));
+diff --git a/modules/transfer/src/main/java/io/github/fabricators_of_create/porting_lib/transfer/item/wrapper/PlayerInventoryStorage.java b/modules/transfer/src/main/java/io/github/fabricators_of_create/porting_lib/transfer/item/wrapper/PlayerInventoryStorage.java
+index d05f0ba..f6f62fc 100644
+--- a/modules/transfer/src/main/java/io/github/fabricators_of_create/porting_lib/transfer/item/wrapper/PlayerInventoryStorage.java
++++ b/modules/transfer/src/main/java/io/github/fabricators_of_create/porting_lib/transfer/item/wrapper/PlayerInventoryStorage.java
+@@ -65,10 +65,10 @@ public class PlayerInventoryStorage extends InventoryStorage {
+ 
+ 	public SingleSlotStorage<ItemVariant> getHandSlot(InteractionHand hand) {
+ 		if (Objects.requireNonNull(hand) == InteractionHand.MAIN_HAND) {
+-			if (Inventory.isHotbarSlot(playerInventory.selected)) {
+-				return getSlot(playerInventory.selected);
++			if (Inventory.isHotbarSlot(playerInventory.getSelectedSlot())) {
++				return getSlot(playerInventory.getSelectedSlot());
+ 			} else {
+-				throw new RuntimeException("Unexpected player selected slot: " + playerInventory.selected);
++				throw new RuntimeException("Unexpected player selected slot: " + playerInventory.getSelectedSlot());
+ 			}
+ 		} else if (hand == InteractionHand.OFF_HAND) {
+ 			return getSlot(Inventory.SLOT_OFFHAND);
