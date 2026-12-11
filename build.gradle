@@ -8,11 +8,13 @@
 
 //file:noinspection GroovyAssignabilityCheck
 plugins {
-    id 'fabric-loom' version '1.8-SNAPSHOT'
+    id 'fabric-loom' version '1.13-SNAPSHOT'
     id 'maven-publish'
 }
 
 repositories {
+    // Porting Lib is built from source by CI, see .github/workflows/build.yml
+    mavenLocal()
     mavenCentral()
     maven { url = "https://maven.parchmentmc.org" }
     maven { url = "https://maven.shedaniel.me/" }
@@ -74,6 +76,9 @@ println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty '
 
 sourceSets {
     main {
+        java {
+            exclude 'slimeknights/mantle/plugin/jei/**', 'slimeknights/mantle/plugin/rei/**'
+        }
         resources {
             srcDirs "src/generated/resources"
             //But exclude the cache of the generated data from what gets built
@@ -97,15 +102,14 @@ loom {
         }
     }
 }
-assemble.dependsOn runDatagen
+// TODO 1.21.11: restore "assemble.dependsOn runDatagen" once the mod compiles
 
 processResources {
     Map<String, Object> properties = [
         "version": version,
         "minecraft_version": minecraft_version,
         "loader_version": loader_version,
-        "fabric_version": fabric_version,
-        "reach_entity_attributes_version": reach_entity_attributes_version
+        "fabric_version": fabric_version
     ]
     for (String module in port_lib_modules.split(","))
         properties.put("port_lib_${module}_version".toString(), port_lib_version)
@@ -133,32 +137,14 @@ dependencies {
     for (String module in port_lib_modules.split(",")) {
         modApi("io.github.fabricators_of_create.Porting-Lib:$module:$port_lib_version+$minecraft_version")
     }
-    modApi("com.jamieswhiteshirt:reach-entity-attributes:$reach_entity_attributes_version")
     api("com.electronwill.night-config:toml:3.6.6")
     api("com.electronwill.night-config:core:3.6.6")
 
-    // compile against the REI API but do not include it at runtime
-    modCompileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:${project.rei_version}")
-    // at runtime, use the full REI jar
-    modRuntimeOnly("me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}") {
-        exclude(group: "net.fabricmc.fabric-api")
-    }
-    // api for REI
-    modImplementation("dev.architectury:architectury-fabric:${project.architectury_version}") {
-        exclude(group: "net.fabricmc.fabric-api")
-    }
-
-    modCompileOnly("mezz.jei:jei-${project.minecraft_version}-fabric:${jei_version}")
+    // TODO 1.21.11: restore REI, JEI and Mod Menu integration
 
     implementation(include("com.google.code.findbugs:jsr305:3.0.2"))
 
     modApi "com.terraformersmc:modmenu:${project.modmenu_version}"
-
-    // cca
-    modApi "dev.onyxstudios.cardinal-components-api:cardinal-components-base:${project.cca_version}"
-    modApi "dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${project.cca_version}"
-    include "dev.onyxstudios.cardinal-components-api:cardinal-components-base:${project.cca_version}"
-    include "dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${project.cca_version}"
 
     compileOnly "org.projectlombok:lombok:1.18.22"
     annotationProcessor "org.projectlombok:lombok:1.18.22"
@@ -166,7 +152,6 @@ dependencies {
     testCompileOnly "org.projectlombok:lombok:1.18.22"
     testAnnotationProcessor 'org.projectlombok:lombok:1.18.22'
 
-    modImplementation(include("me.alphamode:Star:${project.star_version}+${project.minecraft_version}"))
 }
 
 task buildOrPublish {
@@ -204,6 +189,8 @@ tasks.withType(JavaCompile).configureEach {
     it.options.encoding = "UTF-8"
 
     it.options.release = 21
+    // show every error, not just the first 100
+    it.options.compilerArgs << "-Xmaxerrs" << "10000"
 }
 
 java {
