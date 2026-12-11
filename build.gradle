@@ -144,13 +144,12 @@ dependencies {
 
     implementation(include("com.google.code.findbugs:jsr305:3.0.2"))
 
-    modApi "com.terraformersmc:modmenu:${project.modmenu_version}"
 
-    compileOnly "org.projectlombok:lombok:1.18.22"
-    annotationProcessor "org.projectlombok:lombok:1.18.22"
+    compileOnly "org.projectlombok:lombok:1.18.36"
+    annotationProcessor "org.projectlombok:lombok:1.18.36"
 
-    testCompileOnly "org.projectlombok:lombok:1.18.22"
-    testAnnotationProcessor 'org.projectlombok:lombok:1.18.22'
+    testCompileOnly "org.projectlombok:lombok:1.18.36"
+    testAnnotationProcessor 'org.projectlombok:lombok:1.18.36'
 
 }
 
