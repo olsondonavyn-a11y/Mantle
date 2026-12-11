@@ -45,7 +45,7 @@ public enum FallbackModelLoader implements IGeometryLoader<FallbackModelLoader.B
       if (entry.has("fallback_mod_id")) {
         modId = GsonHelper.getAsString(entry, "fallback_mod_id");
       } else if (entry.has("loader")) {
-        Identifier loader = new Identifier(GsonHelper.getAsString(entry, "loader"));
+        Identifier loader = Identifier.parse(GsonHelper.getAsString(entry, "loader"));
         modId = loader.getNamespace();
       }
 

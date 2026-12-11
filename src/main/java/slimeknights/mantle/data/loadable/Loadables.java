@@ -36,7 +36,7 @@ public class Loadables {
   /** Loadable for a resource location */
   public static final StringLoadable<Identifier> RESOURCE_LOCATION = StringLoadable.DEFAULT.xmap((s, e) -> {
     try {
-      return new Identifier(s);
+      return Identifier.parse(s);
     } catch (ResourceLocationException ex) {
       throw e.create(ex);
     }

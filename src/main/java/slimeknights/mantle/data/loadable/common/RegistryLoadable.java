@@ -14,7 +14,7 @@ import java.util.Objects;
 /** Loadable for a registry entry */
 public record RegistryLoadable<T>(Registry<T> registry, Identifier registryId) implements ResourceLocationLoadable<T> {
   public RegistryLoadable(ResourceKey<? extends Registry<T>> registryId) {
-    this(Objects.requireNonNull(RegistryHelper.getRegistry(registryId), "Unknown registry " + registryId.location()), registryId.location());
+    this(Objects.requireNonNull(RegistryHelper.getRegistry(registryId), "Unknown registry " + registryId.identifier()), registryId.identifier());
   }
 
   @SuppressWarnings("unchecked")

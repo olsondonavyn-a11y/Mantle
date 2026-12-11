@@ -49,7 +49,7 @@ public class ImageData extends DataLocation {
   }
 
   static {
-    MISSING.location = new Identifier("mantle:textures/gui/missingno.png");
+    MISSING.location = Identifier.parse("mantle:textures/gui/missingno.png");
     MISSING.texWidth = 32;
     MISSING.texHeight = 32;
     MISSING.uw = 32;

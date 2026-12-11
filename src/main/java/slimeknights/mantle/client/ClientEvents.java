@@ -72,8 +72,8 @@ public class ClientEvents implements ClientModInitializer {
   public void onInitializeClient() {
     onConstruct();
     RegistrationHelper.forEachWoodType(woodType ->  {
-      Identifier location = new Identifier(woodType.name());
-      Sheets.SIGN_MATERIALS.put(woodType, new Material(SIGN_SHEET, new Identifier(location.getNamespace(), "entity/signs/" + location.getPath())));
+      Identifier location = Identifier.parse(woodType.name());
+      Sheets.SIGN_MATERIALS.put(woodType, new Material(SIGN_SHEET, Identifier.fromNamespaceAndPath(location.getNamespace(), "entity/signs/" + location.getPath())));
     });
 
     BookLoader.registerBook(Mantle.getResource("test"), new FileRepository(Mantle.getResource("books/test")));

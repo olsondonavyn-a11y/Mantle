@@ -53,7 +53,7 @@ public class MantleCommand {
     REGISTERED_BOOKS = SuggestionProviders.register(Mantle.getResource("registered_books"), (context, builder) ->
       SharedSuggestionProvider.suggestResource(BookTestCommand.getBookSuggestions(), builder));
     REGISTRY = SuggestionProviders.register(Mantle.getResource("registry"), (context, builder) ->
-      SharedSuggestionProvider.suggestResource(context.getSource().registryAccess().registries().map(entry -> entry.key().location()), builder));
+      SharedSuggestionProvider.suggestResource(context.getSource().registryAccess().registries().map(entry -> entry.key().identifier()), builder));
 
     // add command listener
     CommandRegistrationCallback.EVENT.register(MantleCommand::registerCommand);

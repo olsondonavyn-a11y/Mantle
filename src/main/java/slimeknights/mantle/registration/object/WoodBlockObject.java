@@ -66,7 +66,7 @@ public class WoodBlockObject extends FenceBuildingBlockObject {
     this.button = button;
     this.sign = sign;
     this.wallSign = wallSign;
-    Identifier tagName = new Identifier(name.getNamespace(), name.getPath() + "_logs");
+    Identifier tagName = Identifier.fromNamespaceAndPath(name.getNamespace(), name.getPath() + "_logs");
     this.logBlockTag = TagKey.create(Registries.BLOCK, tagName);
     this.logItemTag = TagKey.create(Registries.ITEM, tagName);
   }
@@ -88,7 +88,7 @@ public class WoodBlockObject extends FenceBuildingBlockObject {
     this.button = getCastedHolder(Registry.BLOCK, button);
     this.sign = getCastedHolder(Registry.BLOCK, sign);
     this.wallSign = getCastedHolder(Registry.BLOCK, wallSign);
-    Identifier tagName = new Identifier(name.getNamespace(), name.getPath() + "_logs");
+    Identifier tagName = Identifier.fromNamespaceAndPath(name.getNamespace(), name.getPath() + "_logs");
     this.logBlockTag = TagKey.create(Registries.BLOCK, tagName);
     this.logItemTag = TagKey.create(Registries.ITEM, tagName);
   }

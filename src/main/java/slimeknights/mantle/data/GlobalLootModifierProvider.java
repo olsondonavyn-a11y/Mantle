@@ -67,7 +67,7 @@ public abstract class GlobalLootModifierProvider implements DataProvider
 
     toSerialize.forEach(LamdbaExceptionUtils.rethrowBiConsumer((name, pair) ->
     {
-      entries.add(new Identifier(modid, name));
+      entries.add(Identifier.fromNamespaceAndPath(modid, name));
       Path modifierPath = gen.getOutputFolder().resolve(modPath + name + ".json");
 
       JsonObject json = pair.getB();

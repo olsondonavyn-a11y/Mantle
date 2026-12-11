@@ -91,7 +91,7 @@ public class ShapedFallbackRecipe extends ShapedRecipe {
     @Override
     public ShapedFallbackRecipe fromJson(Identifier id, JsonObject json) {
       ShapedRecipe base = super.fromJson(id, json);
-      List<Identifier> alternatives = JsonHelper.parseList(json, "alternatives", (element, name) -> new Identifier(GsonHelper.convertToString(element, name)));
+      List<Identifier> alternatives = JsonHelper.parseList(json, "alternatives", (element, name) -> Identifier.parse(GsonHelper.convertToString(element, name)));
       return new ShapedFallbackRecipe(base, alternatives);
     }
 

@@ -27,7 +27,7 @@ public interface ConditionDeserializer {
       JsonObject jsonObject = GsonHelper.convertToJsonObject(json, ResourceConditions.CONDITIONS_KEY);
       if (jsonObject.has(ResourceConditions.CONDITIONS_KEY)) {
         JsonArray jsonCondition = jsonObject.getAsJsonArray(ResourceConditions.CONDITIONS_KEY);
-        Identifier id = new Identifier(jsonCondition.get(0).getAsJsonObject().get(ResourceConditions.CONDITION_ID_KEY).getAsString());
+        Identifier id = Identifier.parse(jsonCondition.get(0).getAsJsonObject().get(ResourceConditions.CONDITION_ID_KEY).getAsString());
         return new JsonCondition(id, jsonObject);
       }
       return new JsonCondition();

@@ -72,7 +72,7 @@ public class DumpAllTagsCommand {
     Registry<?> registry = RegistryArgument.getResult(context, "type");
     int result = runForFolder(context, registry.key(), output);
     // print result
-    context.getSource().sendSuccess(() -> Component.translatable("command.mantle.dump_all_tags.type_success", registry.key().location(), getOutputComponent(output)), true);
+    context.getSource().sendSuccess(() -> Component.translatable("command.mantle.dump_all_tags.type_success", registry.key().identifier(), getOutputComponent(output)), true);
     return result;
   }
 
@@ -85,7 +85,7 @@ public class DumpAllTagsCommand {
     Map<Identifier,List<TagLoader.EntryWithSource>> foundTags = Maps.newHashMap();
     MinecraftServer server = context.getSource().getServer();
     ResourceManager manager = server.getResourceManager();
-    Identifier tagType = key.location();
+    Identifier tagType = key.identifier();
 
     // iterate all tags from the datapack
     String dataPackFolder = TagManager.getTagDir(key);

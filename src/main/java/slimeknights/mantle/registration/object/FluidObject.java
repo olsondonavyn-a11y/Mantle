@@ -36,7 +36,7 @@ public class FluidObject<F extends Fluid> implements Supplier<F>, ItemLike, IdAw
   /** Main constructor */
   public FluidObject(Identifier id, String tagName, Supplier<? extends FluidType> type, Supplier<? extends F> still) {
     this.id = id;
-    this.forgeTag = TagKey.create(Registries.FLUID, new Identifier("c", tagName));
+    this.forgeTag = TagKey.create(Registries.FLUID, Identifier.fromNamespaceAndPath("c", tagName));
     this.type = type;
     this.still = still;
   }

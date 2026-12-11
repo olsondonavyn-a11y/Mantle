@@ -115,11 +115,11 @@ public class DumpTagCommand {
    * @throws CommandSyntaxException  If invalid values are passed
    */
   private static <T> int runGeneric(CommandContext<CommandSourceStack> context, Registry<T> registry, Action action) throws CommandSyntaxException {
-    Identifier regName = registry.key().location();
+    Identifier regName = registry.key().identifier();
     Identifier name = context.getArgument("name", Identifier.class);
     ResourceManager manager = context.getSource().getServer().getResourceManager();
 
-    Identifier path = new Identifier(name.getNamespace(), TagManager.getTagDir(registry.key()) + "/" + name.getPath() + ".json");
+    Identifier path = Identifier.fromNamespaceAndPath(name.getNamespace(), TagManager.getTagDir(registry.key()) + "/" + name.getPath() + ".json");
 
     // if the tag file does not exist, only error if the tag is unknown
     List<Resource> resources = manager.getResourceStack(path);

@@ -110,7 +110,7 @@ public class ContentCrafting extends PageContent {
       int w = 0, h = 0;
 
       assert Minecraft.getInstance().level != null;
-      Recipe<?> recipe = Minecraft.getInstance().level.getRecipeManager().byKey(new Identifier(this.recipe)).orElse(null);
+      Recipe<?> recipe = Minecraft.getInstance().level.getRecipeManager().byKey(Identifier.parse(this.recipe)).orElse(null);
       if (recipe instanceof CraftingRecipe) {
         if(grid_size.equalsIgnoreCase("auto")) {
           if(recipe.canCraftInDimensions(2, 2)) {

@@ -16,8 +16,8 @@ public class ModelLayersMixin {
   private static void fixSignLocation(WoodType oldWoodType, CallbackInfoReturnable<ModelLayerLocation> cir) {
     RegistrationHelper.forEachWoodType(woodType -> {
       if(woodType == oldWoodType) {
-        Identifier location = new Identifier(woodType.name());
-        cir.setReturnValue(new ModelLayerLocation(new Identifier(location.getNamespace(), "sign/" + location.getPath()), "main"));
+        Identifier location = Identifier.parse(woodType.name());
+        cir.setReturnValue(new ModelLayerLocation(Identifier.fromNamespaceAndPath(location.getNamespace(), "sign/" + location.getPath()), "main"));
       }
     });
   }

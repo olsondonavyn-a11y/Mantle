@@ -98,7 +98,7 @@ public class ContentSmelting extends PageContent {
     super.load();
 
     if (!StringUtils.isEmpty(this.recipe) && Identifier.isValidResourceLocation(this.recipe)) {
-      Recipe<?> recipe = Minecraft.getInstance().level.getRecipeManager().byKey(new Identifier(this.recipe)).orElse(null);
+      Recipe<?> recipe = Minecraft.getInstance().level.getRecipeManager().byKey(Identifier.parse(this.recipe)).orElse(null);
 
       if (recipe instanceof AbstractCookingRecipe) {
         this.input = IngredientData.getItemStackData(NonNullList.of(ItemStack.EMPTY, recipe.getIngredients().get(0).getItems()));

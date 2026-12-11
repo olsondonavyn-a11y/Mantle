@@ -41,7 +41,7 @@ public class TagEmptyCondition<T> implements ICondition {
   private static class Serializer implements IConditionSerializer<TagEmptyCondition<?>> {
     @Override
     public void write(JsonObject json, TagEmptyCondition<?> value) {
-      json.addProperty("registry", value.tag.registry().location().toString());
+      json.addProperty("registry", value.tag.registry().identifier().toString());
       json.addProperty("tag", value.tag.location().toString());
     }
 

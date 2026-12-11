@@ -45,7 +45,7 @@ public interface IdExtender<T extends Identifier> {
   interface LocationExtender extends IdExtender<Identifier> {
     @Override
     default Identifier location(String namespace, String path) {
-      return new Identifier(namespace, path);
+      return Identifier.fromNamespaceAndPath(namespace, path);
     }
   }
 }

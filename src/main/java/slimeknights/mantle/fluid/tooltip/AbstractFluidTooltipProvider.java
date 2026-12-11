@@ -55,7 +55,7 @@ public abstract class AbstractFluidTooltipProvider extends GenericDataProvider {
 
   /** Creates a Identifier for the local mod */
   protected Identifier id(String name) {
-    return new Identifier(modId, name);
+    return Identifier.fromNamespaceAndPath(modId, name);
   }
 
   /** Adds a fluid to the builder */
@@ -123,7 +123,7 @@ public abstract class AbstractFluidTooltipProvider extends GenericDataProvider {
 
     /** Adds a unit local to the given mod */
     public FluidUnitListBuilder addUnit(String key, String domain, long amount) {
-      return addUnitRaw(Util.makeDescriptionId("gui", new Identifier(domain, "fluid." + key)), amount);
+      return addUnitRaw(Util.makeDescriptionId("gui", Identifier.fromNamespaceAndPath(domain, "fluid." + key)), amount);
     }
 
     /** Builds the final instance */

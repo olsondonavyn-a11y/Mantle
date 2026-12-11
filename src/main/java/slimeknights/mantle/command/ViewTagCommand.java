@@ -47,7 +47,7 @@ public class ViewTagCommand {
     HolderSet.Named<T> holder = registry.getTag(TagKey.create(registry.key(), name)).orElse(null);
     if (holder != null) {
       // start building output message
-      MutableComponent output = Component.translatable("command.mantle.view_tag.success", registry.key().location(), name);
+      MutableComponent output = Component.translatable("command.mantle.view_tag.success", registry.key().identifier(), name);
       Collection<T> values = holder.stream().filter(Holder::isBound).map(Holder::value).toList();
 
       // if no values, print empty
@@ -62,7 +62,7 @@ public class ViewTagCommand {
       context.getSource().sendSuccess(() -> output, true);
       return values.size();
     }
-    throw TAG_NOT_FOUND.create(registry.key().location(), name);
+    throw TAG_NOT_FOUND.create(registry.key().identifier(), name);
   }
 
   /**

@@ -18,10 +18,16 @@ jobs:
           ref: 10ecb6d01767d93683c84c3e61dbaac227c60a89
           path: porting-lib
 
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/io/github/fabricators_of_create
+          key: porting-lib-${{ hashFiles('ci/porting-lib.patch', '.github/workflows/build.yml') }}
+
       # Porting Lib takes its version suffix from the branch name
       - name: build Porting Lib
         working-directory: porting-lib
         run: |
+          [ -d ~/.m2/repository/io/github/fabricators_of_create ] && ls ~/.m2/repository/io/github/fabricators_of_create | grep -q . && exit 0
           git switch -c 1.21.11
           git apply "$GITHUB_WORKSPACE/ci/porting-lib.patch"
           chmod +x gradlew

@@ -101,7 +101,7 @@ public class TagsForCommand {
    * @return  Number of tags printed
    */
   private static <T> int printOwningTags(CommandContext<CommandSourceStack> context, Registry<T> registry, T value) {
-    MutableComponent output = Component.translatable("command.mantle.tags_for.success", registry.key().location(), registry.getKey(value));
+    MutableComponent output = Component.translatable("command.mantle.tags_for.success", registry.key().identifier(), registry.getKey(value));
     List<Identifier> tags = registry.getHolder(registry.getId(value)).stream().flatMap(Holder::tags).map(TagKey::location).toList();
     if (tags.isEmpty()) {
       output.append("\n* ").append(NO_TAGS);
@@ -123,7 +123,7 @@ public class TagsForCommand {
     // first, fetch value
     T value = registry.get(name);
     if (value == null) {
-      throw VALUE_NOT_FOUND.create(registry.key().location(), name);
+      throw VALUE_NOT_FOUND.create(registry.key().identifier(), name);
     }
     return printOwningTags(context, registry, value);
   }

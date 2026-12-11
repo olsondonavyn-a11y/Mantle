@@ -85,7 +85,7 @@ public abstract class AbstractNamedComponentRegistry<T> implements ResourceLocat
     if (key.isEmpty()) {
       return null;
     }
-    return decodeInternal(new Identifier(key));
+    return decodeInternal(Identifier.parse(key));
   }
 
 

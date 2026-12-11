@@ -24,8 +24,8 @@ import io.github.fabricators_of_create.porting_lib.event.client.OverlayRenderCal
 import java.util.Random;
 
 public class ExtraHeartRenderHandler {
-  private static final Identifier ICON_HEARTS = new Identifier(Mantle.modId, "textures/gui/hearts.png");
-  private static final Identifier ICON_ABSORB = new Identifier(Mantle.modId, "textures/gui/absorb.png");
+  private static final Identifier ICON_HEARTS = Identifier.fromNamespaceAndPath(Mantle.modId, "textures/gui/hearts.png");
+  private static final Identifier ICON_ABSORB = Identifier.fromNamespaceAndPath(Mantle.modId, "textures/gui/absorb.png");
   private static final Identifier ICON_VANILLA = Gui.GUI_ICONS_LOCATION;
 
   private final Minecraft mc = Minecraft.getInstance();

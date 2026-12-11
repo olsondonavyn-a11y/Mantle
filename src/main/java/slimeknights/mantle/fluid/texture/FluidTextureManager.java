@@ -32,7 +32,7 @@ public class FluidTextureManager implements Consumer<TextureStitchEvent.Pre> {
   /** Map of fluid type to texture */
   private Map<FluidType,FluidTexture> textures = Collections.emptyMap();
   /** Fallback texture instance */
-  private static final FluidTexture FALLBACK = new FluidTexture(new Identifier("block/water_still"), new Identifier("block/water_flow"), null, null, -1);
+  private static final FluidTexture FALLBACK = new FluidTexture(Identifier.parse("block/water_still"), Identifier.parse("block/water_flow"), null, null, -1);
 
   /**
    * Initializes this manager, registering it with the resource manager

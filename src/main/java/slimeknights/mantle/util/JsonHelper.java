@@ -252,7 +252,7 @@ public class JsonHelper {
       .getNamespaces().stream()
       .filter(Identifier::isValidNamespace)
       .flatMap(namespace -> {
-        Identifier location = new Identifier(namespace, path);
+        Identifier location = Identifier.fromNamespaceAndPath(namespace, path);
         return manager.getResourceStack(location).stream()
           .map(preferredPath != null ? resource -> {
             Mantle.logger.warn("Using deprecated path {} in pack {} - use {}:{} instead", location, resource.sourcePackId(), location.getNamespace(), preferredPath);
@@ -301,7 +301,7 @@ public class JsonHelper {
    * @return  Localized location
    */
   public static Identifier localize(Identifier location, String folder, String extension) {
-    return new Identifier(location.getNamespace(), localize(location.getPath(), folder, extension));
+    return Identifier.fromNamespaceAndPath(location.getNamespace(), localize(location.getPath(), folder, extension));
   }
 
 

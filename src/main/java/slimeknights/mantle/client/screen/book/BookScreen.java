@@ -667,7 +667,7 @@ public class BookScreen extends Screen {
     }
 
     public Advancement getAdvancement(String id) {
-      return this.nameCache.get(new Identifier(id));
+      return this.nameCache.get(Identifier.parse(id));
     }
 
     @Override

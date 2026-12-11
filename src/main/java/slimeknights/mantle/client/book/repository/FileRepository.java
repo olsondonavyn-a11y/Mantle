@@ -32,7 +32,7 @@ public class FileRepository extends BookRepository {
   @Override
   public Identifier getResourceLocation(@Nullable String path, boolean safe) {
     if (path == null) {
-      return safe ? new Identifier("") : null;
+      return safe ? Identifier.parse("") : null;
     }
 
     if (!path.contains(":")) {
@@ -50,27 +50,27 @@ public class FileRepository extends BookRepository {
       // TODO: this can be optimized if we return the resource instead of the location, how feasible is that in practice?
       //noinspection ConstantConditions - see above
       if (langPath != null) {
-        res = new Identifier(this.location + "/" + langPath + "/" + path);
+        res = Identifier.parse(this.location + "/" + langPath + "/" + path);
         if (this.resourceExists(res)) {
           return res;
         }
       }
-      res = new Identifier(this.location + "/" + defaultLangPath + "/" + path);
+      res = Identifier.parse(this.location + "/" + defaultLangPath + "/" + path);
       if (this.resourceExists(res)) {
         return res;
       }
-      res = new Identifier(this.location + "/" + path);
+      res = Identifier.parse(this.location + "/" + path);
       if (this.resourceExists(res)) {
         return res;
       }
     } else {
-      Identifier res = new Identifier(path);
+      Identifier res = Identifier.parse(path);
       if (this.resourceExists(res)) {
         return res;
       }
     }
 
-    return safe ? new Identifier("") : null;
+    return safe ? Identifier.parse("") : null;
   }
 
   @Override

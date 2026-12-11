@@ -23,8 +23,8 @@ public class SheetsMixin {
   private static void fixMantleSigns(WoodType oldWoodType, CallbackInfoReturnable<Material> cir) {
     RegistrationHelper.forEachWoodType(woodType -> {
       if(woodType == oldWoodType) {
-        Identifier location = new Identifier(woodType.name());
-        cir.setReturnValue(new Material(SIGN_SHEET, new Identifier(location.getNamespace(), "entity/signs/" + location.getPath())));
+        Identifier location = Identifier.parse(woodType.name());
+        cir.setReturnValue(new Material(SIGN_SHEET, Identifier.fromNamespaceAndPath(location.getNamespace(), "entity/signs/" + location.getPath())));
       }
     });
   }

@@ -142,7 +142,7 @@ public class IngredientData implements IDataElement {
         JsonPrimitive primitive = json.getAsJsonPrimitive();
 
         if(primitive.isString()) {
-          Item item = BuiltInRegistries.ITEM.get(new Identifier(primitive.getAsString()));
+          Item item = BuiltInRegistries.ITEM.get(Identifier.parse(primitive.getAsString()));
           return SizedIngredient.fromItems(item);
         }
       }

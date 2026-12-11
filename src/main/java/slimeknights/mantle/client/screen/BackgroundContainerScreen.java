@@ -68,7 +68,7 @@ public class BackgroundContainerScreen<T extends AbstractContainerMenu> extends 
 		 * @param name   Name of this container
 		 */
 		public static <T extends AbstractContainerMenu> Factory<T> ofName(int height, Identifier name) {
-			return of(new Identifier(name.getNamespace(), String.format("textures/gui/%s.png", name.getPath())), height);
+			return of(Identifier.fromNamespaceAndPath(name.getNamespace(), String.format("textures/gui/%s.png", name.getPath())), height);
 		}
 
     @Override
